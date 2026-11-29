@@ -141,7 +141,9 @@ summary{cursor:pointer;min-height:32px;color:#f5cd8c;font-weight:bold}.gear-grou
 .witch-speech::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top-color:#fff2d8;border-bottom:0}
 .foe .actor{left:31%;height:var(--monster-art-height)}
 .actor img,.foe .actor img{inset:auto auto 0 50%;width:auto;height:100%;margin:0;transform:translateX(-50%);scale:none}
-.foe[data-boss="true"]{--monster-scale:1.14}
+.foe[data-boss="true"]{--monster-scale:2}
+.foe[data-boss="true"] .actor{scale:var(--monster-scale)}
+.foe[data-boss="true"] .hp span{background:#ffbe77}
 .party .actor::before,.foe .actor::before{left:20%;width:60%;height:8px;bottom:0}
 .warrior-health,.monster-health{position:absolute;top:78.5%;width:max-content;max-width:100%;text-align:center;transform:translateX(-50%);margin:0}
 .warrior-health{left:60%}.monster-health{left:50%}
@@ -155,18 +157,64 @@ summary{cursor:pointer;min-height:32px;color:#f5cd8c;font-weight:bold}.gear-grou
 .foe .impact{left:50%;font-size:clamp(12px,3.5vw,18px);font-weight:900;white-space:nowrap;transform:translateX(-50%);background:#171324d9;border-radius:5px;padding:1px 5px;line-height:1.12}
 .foe .damage-warrior{top:27%;color:#ffb29f}
 .foe .damage-witch{top:42%;color:#ffe393}
+.fireball-effects{position:absolute;inset:0;z-index:5;pointer-events:none;--cast-size:clamp(26px,8vw,43px);--cast-height:calc(22.5% + var(--party-art-height) * .55);--impact-height:calc(22.5% + var(--monster-art-height) * .65)}
+.arena:has(.training:not([hidden])) .fireball-effects{translate:0 -18px}
+.fighters:has(.foe[data-boss="true"]) .fireball-effects{--impact-height:calc(22.5% + var(--monster-art-height))}
+.fireball-projectile,.fireball-burst,#fireballHit{position:absolute;opacity:0;transform:translate(-50%,50%)}
+.fireball-projectile{left:16%;bottom:var(--cast-height);width:var(--cast-size);height:var(--cast-size);border-radius:50%;background:radial-gradient(circle at 65% 43%,#fff 7%,#fff0a6 24%,#ffb94e 45%,#ff5733 70%,#bc232c 83%);box-shadow:0 0 13px #ffdc8c,0 0 26px #ff652f}
+.fireball-projectile::before,.fireball-projectile::after{content:"";position:absolute;right:54%;top:18%;width:210%;height:65%;clip-path:polygon(0 50%,32% 34%,18% 19%,71% 9%,100% 0,100% 100%,53% 89%,63% 72%);background:linear-gradient(90deg,transparent,#ff5233 50%,#ffcb63)}
+.fireball-projectile::after{top:37%;height:32%;width:160%;background:linear-gradient(90deg,transparent,#ffab39 54%,#fff6b0)}
+.fireball-burst{left:78%;bottom:var(--impact-height);width:clamp(78px,22vw,122px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff9d2 5%,#ffc246 24%,#fa5525 39%,#fa552500 64%)}
+.fireball-burst::before,.fireball-burst::after{content:"";position:absolute;inset:8%;border:2px solid #ffd186;border-radius:50%;box-shadow:0 0 10px #ff7732,inset 0 0 10px #ff7732}
+.fireball-burst::after{inset:0;border:0;background:repeating-conic-gradient(transparent 0deg 27deg,#ffd966 29deg 32deg,transparent 34deg 58deg);mask-image:radial-gradient(transparent 35%,#000 60%,transparent 72%);box-shadow:none}
+#fireballHit{left:78%;bottom:calc(var(--impact-height) + 21px);padding:1px 5px;border:1px solid #d36a46;border-radius:5px;background:#171324eb;color:#ffd59e;white-space:nowrap;font-size:clamp(13px,3.6vw,20px);font-weight:900;line-height:1.15;text-shadow:0 1px #4b2132}
+.fireball-effects.show .fireball-projectile{animation:fireball-flight .27s ease-in both}
+.fireball-effects.show .fireball-burst{animation:fireball-burst .33s .24s ease-out both}
+.fireball-effects.show #fireballHit{animation:fireball-number .47s .24s ease-out both}
+@keyframes fireball-flight{0%{opacity:1;scale:.7}80%{opacity:1}100%{left:78%;bottom:var(--impact-height);opacity:0;scale:1.25}}
+@keyframes fireball-burst{0%{opacity:1;scale:.35}28%{opacity:1;scale:1}100%{opacity:0;scale:1.5}}
+@keyframes fireball-number{0%{opacity:0}20%,55%{opacity:1}100%{opacity:0;translate:0 -22px}}
+.skill-hud{position:absolute;z-index:2;bottom:23px;left:50%;translate:-50% 0;display:flex;gap:7px}
+.fireball-icon,.heavy-strike-icon{position:relative;display:block;width:42px;height:42px;overflow:hidden;border:2px solid #ffc078;border-radius:10px;background:radial-gradient(circle at 65% 36%,#a73439,#382041 75%);box-shadow:0 2px 7px #10101cbb;isolation:isolate}
+.fireball-icon::before{content:"";position:absolute;inset:5px;background:radial-gradient(circle at 69% 35%,#fff2b1 0 18%,#ffbb61 29%,#f46d45 53%,#c03b44 83%);clip-path:polygon(3% 97%,23% 64%,11% 66%,38% 44%,29% 44%,49% 14%,71% 9%,88% 20%,96% 39%,88% 64%,63% 81%,66% 67%,42% 83%,44% 71%)}
+#fireballCooldown,#heavyStrikeCooldown{position:absolute;inset:0;display:grid;place-items:center;background:conic-gradient(transparent 0 var(--skill-sweep,0deg),#08060bd9 var(--skill-sweep,0deg) 360deg);color:#fff;font-weight:800;font-size:17px;text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums}
+#fireballCooldown[hidden],#heavyStrikeCooldown[hidden]{display:none}
+#fireballCharge,#heavyStrikeCharge{position:absolute;z-index:1;right:1px;bottom:1px;padding:1px 3px;border-radius:4px;background:#181426e8;color:#ffe0a8;font-size:9px;line-height:1}
+.heavy-strike-icon{border-color:#e5c095;background:radial-gradient(circle at 65% 32%,#744d4f,#251e38 78%)}
+.heavy-strike-icon::before{content:"";position:absolute;inset:5px;background:linear-gradient(140deg,#fff4cc,#f0ba72 48%,#b56150 75%);clip-path:polygon(91% 3%,90% 41%,55% 69%,66% 78%,55% 87%,43% 76%,23% 96%,10% 84%,31% 64%,21% 55%,31% 44%,42% 55%,69% 18%)}
+.heavy-strike-effects{position:absolute;inset:0;z-index:6;pointer-events:none;--impact-height:calc(22.5% + var(--monster-art-height) * .65)}
+.arena:has(.training:not([hidden])) .heavy-strike-effects{translate:0 -18px}
+.fighters:has(.foe[data-boss="true"]) .heavy-strike-effects{--impact-height:calc(22.5% + var(--monster-art-height))}
+.heavy-strike-slash,#heavyStrikeHit{position:absolute;left:78%;bottom:var(--impact-height);opacity:0;transform:translate(-50%,50%)}
+.heavy-strike-slash{width:clamp(85px,25vw,144px);aspect-ratio:1.15;background:linear-gradient(146deg,#fff9dd 25%,#ffca76 54%,#e77255 74%);clip-path:polygon(4% 89%,28% 52%,50% 32%,78% 14%,99% 6%,78% 30%,53% 48%,27% 71%,11% 91%,49% 70%,29% 84%,1% 99%);filter:drop-shadow(0 0 7px #ffcc89)}
+#heavyStrikeHit{bottom:calc(var(--impact-height) + 18px);padding:1px 5px;border:1px solid #cf9a65;border-radius:5px;background:#20162ced;color:#ffe7b9;font-weight:900;white-space:nowrap;font-size:clamp(13px,3.6vw,20px)}
+.heavy-strike-effects.show .heavy-strike-slash{animation:heavy-strike-slash .38s ease-out both}
+.heavy-strike-effects.show #heavyStrikeHit{animation:fireball-number .44s .08s ease-out both}
+@keyframes heavy-strike-slash{0%{opacity:0;scale:.45;rotate:-16deg}23%{opacity:1;scale:1}55%{opacity:.9}100%{opacity:0;scale:1.38;rotate:6deg}}
+.mana-hud{position:absolute;z-index:2;bottom:5px;left:50%;translate:-50% 0;display:grid;place-items:center;width:min(57%,245px);height:13px}
+#witchManaBar{grid-area:1/1;width:100%;height:100%;appearance:none;border:1px solid #668ab4;border-radius:20px;overflow:hidden;background:#141c35}
+#witchManaBar::-webkit-progress-bar{background:#141c35}
+#witchManaBar::-webkit-progress-value{background:linear-gradient(90deg,#3976c4,#6fb9ee)}
+#witchManaBar::-moz-progress-bar{background:linear-gradient(90deg,#3976c4,#6fb9ee)}
+#witchMana{grid-area:1/1;font-size:9px;line-height:1;color:#fff;text-shadow:0 1px 2px #192749}
+.arena .training button{white-space:nowrap}
+@media(max-width:460px){.arena #trainingNote{display:none}}
 
 
-.reels [data-rarity="0"],.reels[data-rarity="0"],.rarity-badge[data-rarity="0"],.rarity-card[data-rarity="0"]{--prize:#e1e7ef;--prize-deep:#737e96}
-.reels [data-rarity="1"],.reels[data-rarity="1"],.rarity-badge[data-rarity="1"],.rarity-card[data-rarity="1"]{--prize:#8dd9ff;--prize-deep:#3766ba}
-.reels [data-rarity="2"],.reels[data-rarity="2"],.rarity-badge[data-rarity="2"],.rarity-card[data-rarity="2"]{--prize:#e7b0ff;--prize-deep:#8451ac}
-.reels [data-rarity="3"],.reels[data-rarity="3"],.rarity-badge[data-rarity="3"],.rarity-card[data-rarity="3"]{--prize:#ffde83;--prize-deep:#9e512f}
-.reels [data-rarity="4"],.reels[data-rarity="4"],.rarity-badge[data-rarity="4"],.rarity-card[data-rarity="4"]{--prize:#ffa0ab;--prize-deep:#9e305f}
+.reels [data-rarity="0"],.reels[data-rarity="0"],.rarity-badge[data-rarity="0"],.rarity-card[data-rarity="0"],.equipment-tile[data-rarity="0"]{--prize:#e1e7ef;--prize-deep:#737e96}
+.reels [data-rarity="1"],.reels[data-rarity="1"],.rarity-badge[data-rarity="1"],.rarity-card[data-rarity="1"],.equipment-tile[data-rarity="1"]{--prize:#8dd9ff;--prize-deep:#3766ba}
+.reels [data-rarity="2"],.reels[data-rarity="2"],.rarity-badge[data-rarity="2"],.rarity-card[data-rarity="2"],.equipment-tile[data-rarity="2"]{--prize:#e7b0ff;--prize-deep:#8451ac}
+.reels [data-rarity="3"],.reels[data-rarity="3"],.rarity-badge[data-rarity="3"],.rarity-card[data-rarity="3"],.equipment-tile[data-rarity="3"]{--prize:#ffde83;--prize-deep:#9e512f}
+.reels [data-rarity="4"],.reels[data-rarity="4"],.rarity-badge[data-rarity="4"],.rarity-card[data-rarity="4"],.equipment-tile[data-rarity="4"]{--prize:#ffa0ab;--prize-deep:#9e305f}
 .reels span.win,.reels.jackpot span.win{color:#1c1724;background:linear-gradient(115deg,var(--prize-deep),var(--prize),var(--prize-deep));border-color:var(--prize);box-shadow:inset 0 0 9px var(--prize)}
 .reels span.win small,.reels.jackpot span.win small{color:#1c1724}
 .reels.jackpot span.win{animation:rarity-flash 480ms ease-out}
 .reels.jackpot::after{color:var(--prize);border-color:var(--prize);box-shadow:0 0 20px var(--prize)}
 @keyframes rarity-flash{28%{scale:1.08;box-shadow:0 0 18px var(--prize);filter:brightness(1.2)}}
+.reels span.rolling.slow-reel{animation-duration:.6s;animation-timing-function:ease-out}
+.reels.jackpot span.reel-landed{animation:reel-snap 210ms ease-out}
+.reels.jackpot span.win.reel-landed{animation:reel-snap 210ms ease-out,rarity-flash 480ms ease-out}
+@keyframes reel-snap{0%{translate:0 -7px}36%{translate:0 4px}68%{translate:0 -1px}100%{translate:0 0}}
 
 
 .training{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;background:#222435;border-top:1px solid #49405b;color:#eddbb3;font-size:13px}
@@ -205,7 +253,7 @@ main{padding-top:0}
 .arena .fighters{height:50vh;height:50dvh;--hall-tile:170.526vh;--hall-tile:170.526dvh;--party-art-height:clamp(39.9px,min(13.3vw,7.84dvh),70px);--monster-art-height:clamp(44.8px,min(14.49vw,8.75dvh),77px)}
 .game-hud{position:absolute;inset:8px 8px auto;z-index:3;margin:0;padding:0;min-height:46px}
 .battle-stage{position:absolute;z-index:2;top:61px;left:50%;transform:translateX(-50%);white-space:nowrap}
-.arena .training{position:absolute;z-index:2;inset:auto 8px 5px;justify-content:center;border:0;border-radius:10px;background:#1b1c30e6}
+.arena .training{position:absolute;z-index:2;inset:auto 8px 22px auto;justify-content:center;padding:0;border:0;background:transparent}
 .arena .training[hidden]{display:none}
 .arena .training #challenge{min-height:36px}
 .arena:has(.training:not([hidden])) .warrior-health,.arena:has(.training:not([hidden])) .monster-health{top:calc(78.5% - 18px)}
@@ -253,6 +301,57 @@ main{padding-top:0}
 .profile-card dt{color:#c6bab0;font-size:11px}
 .profile-card dd{margin:1px 0 0;color:#fff0d9;font-weight:700;font-size:14px;overflow-wrap:anywhere}
 @media(max-width:360px){.profile-portraits img{width:21px}.currency-balance{padding-inline:4px}.currency-balance .currency-icon{width:16px;height:16px}}
+main{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+.grid{gap:0}
+.arena{background:#111b30}
+.game-hud{padding:2px 4px;margin:0;align-items:center}
+.profile-button,.currency-balance{background:#11172bdb;box-shadow:0 4px 12px #08091255}
+.battle-route{position:absolute;z-index:2;top:61px;left:50%;translate:-50% 0;display:grid;justify-items:center;gap:4px;white-space:nowrap}
+#stageProgress{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:#14172bc9}
+#stageProgress:has(i:not([hidden])){min-height:17px}
+#stageProgress:not(:has(i:not([hidden]))){display:none}
+#stageProgress i{width:7px;height:7px;border:1px solid #9694a7;border-radius:50%;background:#22263b}
+#stageProgress .boss-mark{border-radius:1px;transform:rotate(45deg);border-color:#d69475}
+#stageProgress .cleared{background:#7de0c7;border-color:#7de0c7}
+#stageProgress .current{background:#f8d189;border-color:#f8d189;box-shadow:0 0 6px #f5c07f}
+.equipment-tray{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-inline:-9px;padding:8px 12px 10px;border-top:1px solid #8a7061;background:linear-gradient(155deg,#25283f,#151a2d 65%)}
+.equipment-team{min-width:0}
+.equipment-team h3{margin:0 0 3px;color:#d6c0a3;font-size:11px}
+.equipment-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.equipment-tile{display:grid;place-items:center;min-width:0;min-height:45px;padding:2px;border:1px solid #41475f;border-radius:7px;background:#13182a;color:#b8bfd0;text-align:center}
+.equipment-tile:not([data-rarity=""]){background:linear-gradient(145deg,color-mix(in srgb,var(--prize-deep) 72%,#15192a),#161b2c);border-color:var(--prize)}
+.equipment-tile span{font-size:17px;line-height:1}
+.equipment-tile small{color:#efe4d2;font-size:10px;line-height:1.15}
+.slot-panel{margin-top:7px;background:radial-gradient(ellipse at 82% 25%,#392954,#181d34 68%);scroll-margin-top:6px}
+.slot-panel h2{font-size:16px}
+#forge{color:#d9c4ed;font-size:11px}
+.slot-console{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px}
+.slot-console .reels{width:85%;margin:0 auto}
+.slot-console .reels span{min-height:54px;font-size:26px}
+.slot-console .reels span small{font-size:12px}
+.slot-actions{width:85%;min-width:0}
+.slot-actions .spin-controls{grid-template-columns:minmax(0,1fr) auto}
+.slot-actions .spin-group #spin{padding-inline:4px;color:#fff8ff;background:linear-gradient(#7051b8,#503488);border-color:#ad8fdd;box-shadow:0 2px #2e2057;font-size:12px;white-space:normal}
+.slot-actions #spinCount{font-size:12px}
+.slot-actions #autoSpin,.slot-actions #upgrade{min-height:44px;padding-block:4px;font-size:12px}
+.slot-actions .upgrade-box .row{gap:4px;font-size:10px}
+.slot-actions .upgrade-box .row strong{white-space:nowrap}
+.slot-actions #essenceGauge{height:10px}
+#autoStatus[hidden],#reopen[hidden]{display:none}
+#reopen{min-height:36px;margin-top:6px}
+.game-dock{position:fixed;z-index:4;inset:auto 0 0;width:min(100%,540px);margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;padding:4px 7px calc(4px + env(safe-area-inset-bottom,0px));border-top:1px solid #554761;background:#131628f5;box-shadow:0 -4px 12px #080b1466}
+.game-dock a,.game-dock button,.game-dock #openDungeon{display:grid;place-content:center;justify-items:center;gap:1px;min-height:45px;margin:0;padding:3px 4px;border:0;border-radius:7px;background:transparent;color:#fae3ba;font-size:11px;font-weight:700;text-decoration:none}
+.game-dock a:hover,.game-dock button:hover{background:#292340}
+.game-dock span{font-size:18px;line-height:1}
+#gearDialog,#itemDialog{width:min(460px,calc(100% - 24px))}
+.gear .gear-item{display:grid;justify-items:start;gap:3px;width:100%;min-height:44px;padding:5px 7px;text-align:left}
+.equipment-tile:disabled,.gear-item:disabled{cursor:default}
+.equipment-tile[data-rarity=""]:disabled,.gear-item:not([data-rarity]):disabled{opacity:.65}
+#itemDialog .item-card{margin-top:8px;padding:12px;border:1px solid var(--prize,#514565);border-left-width:4px;border-radius:10px;background:color-mix(in srgb,var(--prize-deep,#262032) 42%,#171524)}
+#itemDialog .weapon-stats{display:block;white-space:pre-line}
+#itemFormula{margin:5px 0;font-weight:800}
+#gearDialog .gear-groups{margin-top:8px}
+@media(max-width:340px){.slot-console{gap:6px}.equipment-tray{gap:7px;padding-inline:8px}.slot-actions #spinCount{padding-inline:3px}}
 </style>
 </head>
 <body>
@@ -264,9 +363,9 @@ main{padding-top:0}
 <span class="profile-portraits"><img src="assets/tower-warrior-chibi.webp" alt=""><img src="assets/tower-witch-chibi.webp" alt=""></span>
 <span class="profile-score"><small>팀 전투력</small><strong id="teamPower"></strong></span>
 </button>
-<div class="wallet"><button id="openDungeon" type="button" aria-haspopup="dialog" aria-controls="dungeonDialog">잔향 던전</button><span class="currency-balance"><img class="currency-icon" src="assets/currency-echo.png" alt="잔향"><span id="chips">0</span></span></div>
+<div class="wallet"><span class="currency-balance"><img class="currency-icon" src="assets/currency-echo.png" alt="잔향"><span id="chips">0</span></span></div>
 </header>
-<strong class="tag battle-stage" id="stage"></strong>
+<div class="battle-route"><strong class="tag" id="stage"></strong><div id="stageProgress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="boss-mark"></i></div></div>
 <div class="fighters" id="fightScene">
 <div class="fighter party">
 <div class="actor witch" id="witchActor"><img src="assets/tower-witch-chibi.webp" alt=""><span class="witch-speech" id="witchSpeech" hidden>라미!</span></div>
@@ -274,13 +373,22 @@ main{padding-top:0}
 <span class="impact" id="heroActorImpact" aria-hidden="true"></span>
 <div class="warrior-health" id="warriorHealth"><strong>전사</strong><div class="hp" aria-hidden="true"><span id="heroBar"></span></div><small id="heroHp"></small></div>
 </div>
-<div class="fighter foe" id="foe"><div class="actor" id="enemyActor" aria-hidden="true"><img id="towerMonsterArt" src="assets/tower-monster-chibi.webp" alt=""><div id="dungeonCrystal" hidden></div></div><span class="impact damage-warrior" id="warriorHit" aria-hidden="true"></span><span class="impact damage-witch" id="witchHit" aria-hidden="true"></span><div id="monsterHealth" class="monster-health"><strong id="enemy"></strong><div class="hp" aria-hidden="true"><span id="enemyBar"></span></div><small id="enemyHp"></small></div></div>
+<div class="fighter foe" id="foe"><div class="actor" id="enemyActor" aria-hidden="true"><img id="towerMonsterArt" src="assets/tower-monster-chibi.webp" alt=""><img id="towerBossArt" src="assets/tower-boss-obsidian.png" alt="" hidden><div id="dungeonCrystal" hidden></div></div><span class="impact damage-warrior" id="warriorHit" aria-hidden="true"></span><span class="impact damage-witch" id="witchHit" aria-hidden="true"></span><div id="monsterHealth" class="monster-health"><strong id="enemy"></strong><div class="hp" aria-hidden="true"><span id="enemyBar"></span></div><small id="enemyHp"></small></div></div>
+<div class="fireball-effects" id="fireballCast" aria-hidden="true"><span class="fireball-projectile"></span><span class="fireball-burst"></span><span id="fireballHit"></span></div>
+<div class="heavy-strike-effects" id="heavyStrikeCast" aria-hidden="true"><span class="heavy-strike-slash"></span><span id="heavyStrikeHit"></span></div>
 </div>
-<div id="training" class="training" hidden><span id="trainingNote"></span><button id="challenge" type="button">도전</button></div>
+<div class="skill-hud" aria-label="연계 스킬"><div class="heavy-strike-icon" id="heavyStrikeIcon" role="img" aria-label="강타" title="강타 · 마녀 타격 3회"><span id="heavyStrikeCooldown" aria-hidden="true" hidden></span><span id="heavyStrikeCharge" aria-hidden="true"></span></div><div class="fireball-icon" id="fireballIcon" role="img" aria-label="파이어볼" title="파이어볼 · 전사 타격 5회"><span id="fireballCooldown" aria-hidden="true" hidden></span><span id="fireballCharge" aria-hidden="true"></span></div></div>
+<div class="mana-hud"><progress id="witchManaBar" max="100" value="100" aria-label="마녀 마나"></progress><span id="witchMana" aria-hidden="true"></span></div>
+<div id="training" class="training" hidden><span id="trainingNote"></span><button id="challenge" type="button">보스 도전</button></div>
 </section>
-<section class="panel" aria-labelledby="slotTitle">
+<section class="equipment-tray" aria-label="장착 장비 요약">
+<div class="equipment-team"><h3>전사</h3><div class="equipment-tiles" id="warriorTiles"></div></div>
+<div class="equipment-team"><h3>마녀</h3><div class="equipment-tiles" id="witchTiles"></div></div>
+</section>
+<section class="panel slot-panel" id="slotPanel" aria-labelledby="slotTitle">
 <div class="row"><div class="slot-heading"><h2 id="slotTitle">보물 슬롯</h2><button id="openOdds" type="button" aria-label="슬롯 확률 보기" aria-haspopup="dialog" aria-controls="oddsDialog"><span aria-hidden="true">%</span></button></div><span id="forge"></span></div>
-<div id="reels" class="reels" aria-label="슬롯 결과"><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span></div>
+<div class="slot-console"><div id="reels" class="reels" aria-label="슬롯 결과"><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span></div>
+<div class="slot-actions">
 <div class="spin-controls">
 <div class="spin-group">
 <button class="primary" id="spin" type="button">슬롯 돌리기</button>
@@ -288,23 +396,40 @@ main{padding-top:0}
 </div>
 <button id="autoSpin" type="button" aria-pressed="false">자동 돌리기</button>
 </div>
-<small id="autoStatus" class="muted" hidden></small>
-<p id="spinNote" class="notice muted" role="status">가운데 가로줄에 2개면 일반. 같은 문양 1줄 희귀 · 2줄 상급 · 3줄 전설 · 4줄 이상 신화.</p>
 <div class="upgrade-box">
 <div class="row"><label for="essenceGauge">강화 진행도</label><strong><img class="currency-icon" src="assets/currency-essence.png" alt="마력정수"> <span id="essenceCount"></span></strong></div>
 <progress id="essenceGauge" value="0" max="10000"></progress>
 <button id="upgrade" type="button" disabled>강화!</button>
 </div>
-</section>
-<section class="panel" aria-labelledby="gearTitle">
+</div>
+</div>
+<small id="autoStatus" class="muted" hidden></small>
+<p id="spinNote" class="notice muted" role="status">가운데 2개 일치 시 일반 장비 · 완성 줄 수에 따라 희귀도 상승</p>
 <button id="reopen" type="button" hidden>획득한 장비 비교</button>
-<details><summary id="gearTitle">장착 장비 · 전사 / 마녀</summary>
-<div class="gear-groups"><div><h3>전사</h3><div class="gear" id="warriorGear"></div></div><div><h3>마녀</h3><div class="gear" id="witchGear"></div></div></div>
-</details>
 </section>
 </div>
-<div class="tools"><button id="restart" type="button">처음부터</button><button id="benchmark" type="button">100단계 시험</button><small id="mode"></small></div>
+<div class="tools"><button id="restart" type="button">처음부터</button><button id="benchmark" type="button">100스테이지 시험</button><small id="mode"></small></div>
+<nav class="game-dock" aria-label="게임 메뉴">
+<a href="#slotPanel"><span aria-hidden="true">▦</span>보물 슬롯</a>
+<button id="openGear" type="button" aria-haspopup="dialog" aria-controls="gearDialog"><span aria-hidden="true">⚔</span>장비</button>
+<button id="openDungeon" type="button" aria-haspopup="dialog" aria-controls="dungeonDialog"><span aria-hidden="true">◇</span>잔향 던전</button>
+</nav>
 </main>
+<dialog id="gearDialog" aria-labelledby="gearTitle">
+<h2 id="gearTitle">장착 장비</h2>
+<div class="gear-groups"><div><h3>전사</h3><div class="gear" id="warriorGear"></div></div><div><h3>마녀</h3><div class="gear" id="witchGear"></div></div></div>
+<form method="dialog" class="dialog-actions"><button type="submit" autofocus>닫기</button></form>
+</dialog>
+<dialog id="itemDialog" aria-labelledby="itemName">
+<article class="item-card rarity-card">
+<small id="itemPart"></small>
+<h2 id="itemName"></h2>
+<span id="itemRarity" class="rarity-badge" hidden></span>
+<p id="itemFormula"></p>
+<small id="itemDetail"></small>
+</article>
+<form method="dialog" class="dialog-actions"><button type="submit" autofocus>닫기</button></form>
+</dialog>
 <div id="powerChange" popover="manual" role="status" aria-atomic="true"><span id="powerChangeLabel">팀 전투력</span><strong><span id="powerChangeBase"></span><span id="powerChangeAmount"></span></strong></div>
 <dialog id="compare" aria-labelledby="compareTitle">
 <h2 id="compareTitle">장비 비교</h2>
@@ -343,7 +468,7 @@ main{padding-top:0}
 <h2 id="profileTitle">캐릭터 능력치</h2>
 <div class="profile-grid">
 <section class="profile-card"><h3><img src="assets/tower-warrior-chibi.webp" alt="">전사</h3><dl><div><dt>현재 / 최대 체력</dt><dd id="warriorHealthStat"></dd></div><div><dt>1회 피해</dt><dd id="warriorHitStat"></dd></div><div><dt>초당 공격</dt><dd id="warriorSpeedStat"></dd></div><div><dt>평균 초당 피해</dt><dd id="warriorDpsStat"></dd></div></dl></section>
-<section class="profile-card"><h3><img src="assets/tower-witch-chibi.webp" alt="">마녀</h3><dl><div><dt>전사 초당 회복</dt><dd id="witchRegenStat"></dd></div><div><dt>1회 피해</dt><dd id="witchHitStat"></dd></div><div><dt>초당 공격</dt><dd id="witchSpeedStat"></dd></div><div><dt>평균 초당 피해</dt><dd id="witchDpsStat"></dd></div></dl></section>
+<section class="profile-card"><h3><img src="assets/tower-witch-chibi.webp" alt="">마녀</h3><dl><div><dt>전사 초당 회복</dt><dd id="witchRegenStat"></dd></div><div><dt>마나</dt><dd id="witchManaStat"></dd></div><div><dt>1회 피해</dt><dd id="witchHitStat"></dd></div><div><dt>초당 공격</dt><dd id="witchSpeedStat"></dd></div><div><dt>평균 초당 피해</dt><dd id="witchDpsStat"></dd></div></dl></section>
 </div>
 <form method="dialog" class="dialog-actions"><button type="submit" autofocus>닫기</button></form>
 </dialog>
@@ -351,7 +476,7 @@ main{padding-top:0}
 <h2 id="restartTitle">처음부터 시작할까요?</h2>
 <p><img class="currency-icon" src="assets/currency-echo.png" alt="잔향"> <img class="currency-icon" src="assets/currency-essence.png" alt="마력정수"> 재화와 장비, 스테이지 진행이 초기화됩니다.</p>
 <div class="dialog-actions">
-<button id="cancelRestart" value="cancel" type="button" autofocus>취소</button><button id="confirmRestart" value="restart" type="button">1단계부터 시작</button>
+<button id="cancelRestart" value="cancel" type="button" autofocus>취소</button><button id="confirmRestart" value="restart" type="button">1스테이지부터 시작</button>
 </div>
 </dialog>
 <script>
@@ -381,13 +506,13 @@ function power(stage) {
   return (5n + BigInt((stage - 1) % 5)) * (2n ** BigInt(tier));
 }
 const monstersPerStage = 5;
-const bossInterval = 10;
 function enemyAt(stage, encounter = 1) {
-  const boss = stage % bossInterval === 0 && encounter > monstersPerStage;
-  const rush = boss && stage % (2 * bossInterval) === 0;
+  const boss = encounter > monstersPerStage;
   const base = power(stage);
-  const maxHp = base * (rush ? 15n : boss ? 22n : 9n) * damagePrecision;
-  return {boss, rush, maxHp, hp:maxHp, damage:(base * (boss ? 3n : 2n) / 2n) * statRollScale};
+  const normalHp = base * 9n * damagePrecision;
+  const normalDamage = base * statRollScale;
+  const maxHp = boss ? normalHp * 5n : normalHp;
+  return {boss, maxHp, hp:maxHp, damage:boss ? normalDamage * 2n : normalDamage, intervalMs:boss ? 1200 : 1000};
 }
 const rarityNames = ['일반','희귀','상급','전설','신화'];
 const rarityScale = [4n,5n,7n,12n,20n];
@@ -414,21 +539,28 @@ function gear(part, rank, rarity = 0, variant = 0, statRoll = 0) {
   }
   return {part, owner, name:(rarity ? rarityNames[rarity] + ' ' : '') + names[variant], label:names[variant], stat, value, swift, rank, rarity};
 }
+const maxMana = 100;
+const fireballCost = 20;
+const fireballHits = 5;
+const fireballCooldownMs = 3000;
+const heavyStrikeHits = 3;
+const heavyStrikeCooldownMs = 3000;
 function session(stage = 1) {
   const rank = Math.max(1, stage - 5);
   const armor = gear('전사 상의', rank);
   const equipped = {'전사 무기':gear('전사 무기', rank), '마녀 무기':gear('마녀 무기', rank), '전사 상의':armor};
-  return {stage, encounter:1, challengeStage:null, chips:24n, essence:0n, dungeonStage:1, dungeon:null, rank, equipped, pending:[], autoSpin:false, autoBatch:false, autoNextAt:0,
+  return {stage, encounter:1, bossRetry:false, witchMana:maxMana, manaRegenMs:0, fireballCharge:0, fireballRemainingMs:0, heavyStrikeCharge:0, heavyStrikeRemainingMs:0, chips:24n, essence:0n, dungeonStage:1, dungeon:null, rank, equipped, pending:[], autoSpin:false, autoStoppedForEcho:false, autoBatch:false, autoNextAt:0,
     board:null, winning:[], spinNote:newOfferNote, enemy:enemyAt(stage), hp:armor.value + baseHp, healingMs:0, combatMs:0, attackMs:{warrior:0,witch:0}, phase:'approach', phaseMs:0, blocked:false, spinning:false};
 }
-const newOfferNote = '가운데 가로줄에 2개면 일반. 같은 문양 1줄 희귀 · 2줄 상급 · 3줄 전설 · 4줄 이상 신화.';
+const newOfferNote = '가운데 2개 일치 시 일반 장비 · 완성 줄 수에 따라 희귀도 상승';
 let normal = session();
 let game = normal;
 const el = id => document.getElementById(id);
 const reels = [...el('reels').children];
+const stageProgress = [...el('stageProgress').children];
 const gearRows = Object.fromEntries(symbols.map(part => {
-  const row = document.createElement('div');
-  row.className = 'rarity-card';
+  const row = document.createElement('button');
+  row.className = 'rarity-card gear-item';
   const title = document.createElement('strong');
   title.textContent = parts[part].icon + ' ' + part;
   const detail = document.createElement('small');
@@ -437,11 +569,27 @@ const gearRows = Object.fromEntries(symbols.map(part => {
   badge.hidden = true;
   row.append(title, detail, badge);
   el(parts[part].owner + 'Gear').append(row);
-  return [part, {detail, badge}];
+  const tile = document.createElement('button');
+  tile.className = 'equipment-tile';
+  const symbol = document.createElement('span');
+  symbol.textContent = parts[part].icon;
+  symbol.setAttribute('aria-hidden', 'true');
+  const rank = document.createElement('small');
+  tile.append(symbol, rank);
+  el(parts[part].owner + 'Tiles').append(tile);
+  for (const button of [row, tile]) {
+    button.type = 'button';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', 'itemDialog');
+    button.addEventListener('click', () => showItemDetails(part));
+  }
+  return [part, {row, detail, badge, tile, rank}];
 }));
 const dialog = el('compare');
 const profileDialog = el('profileDialog');
 const oddsDialog = el('oddsDialog');
+const gearDialog = el('gearDialog');
+const itemDialog = el('itemDialog');
 const dungeonDialog = el('dungeonDialog');
 const currencyImages = {'잔향':'currency-echo.png','마력정수':'currency-essence.png'};
 function setCurrencyText(id, message) {
@@ -580,6 +728,13 @@ function comparisonCard(prefix, item, stat) {
   headline.textContent = item ? equipmentStatLabel(item) : '';
   detail.textContent = item ? '등급 ' + item.rank : '이 부위에 장착된 장비가 없어요.';
 }
+function showItemDetails(part) {
+  const item = game.equipped[part];
+  if (!item || game.spinning || game.dungeon || itemDialog.open) return;
+  el('itemPart').textContent = part;
+  comparisonCard('item', item, item.stat);
+  itemDialog.showModal();
+}
 function salvageValue(item) {
   return item.rarity > 0 ? 3n : 2n;
 }
@@ -615,6 +770,7 @@ function health(bar, label, current, max, precision) {
 function renderProfile() {
   el('warriorHealthStat').textContent = formatHealthStat(game.hp) + ' / ' + formatHealthStat(maxHp());
   el('witchRegenStat').textContent = '+' + formatHealthStat(healingRate());
+  el('witchManaStat').textContent = game.witchMana + ' / ' + maxMana;
   for (const [id, member] of Object.entries(party)) {
     const weapon = game.equipped[member.weapon];
     el(id + 'HitStat').textContent = hitDamageRange(weapon).map(formatDamage).join('~');
@@ -622,24 +778,44 @@ function renderProfile() {
     el(id + 'DpsStat').textContent = formatDps(comparisonValue(weapon, 'weapon'));
   }
 }
+function renderSkillCooldown(id, name, charge, requiredHits, remainingMs, durationMs) {
+  el(id + 'Charge').textContent = charge + '/' + requiredHits;
+  const cooldown = el(id + 'Cooldown');
+  const seconds = Math.ceil(remainingMs / 1000);
+  cooldown.hidden = seconds === 0;
+  cooldown.textContent = seconds || '';
+  cooldown.style.setProperty('--skill-sweep', 360 * (1 - remainingMs / durationMs) + 'deg');
+  el(id + 'Icon').setAttribute('aria-label', name + ' · 타격 ' + charge + '/' + requiredHits + (seconds ? ' · 재사용 대기 ' + seconds + '초' : ''));
+}
 function render() {
   const {dungeon, stage, pending} = game;
   const enemy = dungeon?.crystal ?? game.enemy;
   el('chips').textContent = format(game.chips);
+  renderSkillCooldown('fireball', '파이어볼', game.fireballCharge, fireballHits, game.fireballRemainingMs, fireballCooldownMs);
+  renderSkillCooldown('heavyStrike', '강타', game.heavyStrikeCharge, heavyStrikeHits, game.heavyStrikeRemainingMs, heavyStrikeCooldownMs);
+  el('witchManaBar').value = game.witchMana;
+  el('witchMana').textContent = '마나 ' + game.witchMana + '/' + maxMana;
   el('stage').textContent = dungeon
     ? '잔향의 회랑 ' + dungeon.stage + '단계 · ' + Math.ceil(dungeon.remainingMs / 1000) + '초'
-    : stage + '단계 · ' + (enemy.boss ? '보스' : '몬스터 ' + game.encounter + '/' + monstersPerStage);
-  el('enemy').textContent = dungeon ? '거대한 잔향 수정' : enemy.rush ? '타락한 탑지기' : enemy.boss ? '철갑 가고일' : '석상 가고일';
+    : stage + '스테이지 · ' + (enemy.boss ? '보스' : '몬스터 ' + game.encounter + '/' + monstersPerStage);
+  el('enemy').textContent = dungeon ? '거대한 잔향 수정' : enemy.boss ? '흑요석 가고일' : '석상 가고일';
   el('foe').dataset.boss = String(enemy.boss);
   el('fightScene').dataset.phase = dungeon ? 'fight' : game.phase;
   el('fightScene').dataset.dungeon = String(Boolean(dungeon));
   el('foe').dataset.dungeon = String(Boolean(dungeon));
-  el('towerMonsterArt').hidden = Boolean(dungeon);
+  el('towerMonsterArt').hidden = Boolean(dungeon || enemy.boss);
+  el('towerBossArt').hidden = Boolean(dungeon || !enemy.boss);
   el('dungeonCrystal').hidden = !dungeon;
   el('openDungeon').disabled = game.spinning || Boolean(dungeon);
   el('teamPower').textContent = formatCombatPower(teamCombatPower());
   el('openProfile').disabled = game.spinning || Boolean(dungeon);
   el('openOdds').disabled = game.spinning || Boolean(dungeon);
+  el('openGear').disabled = game.spinning || Boolean(dungeon);
+  for (const [index, marker] of stageProgress.entries()) {
+    marker.hidden = Boolean(dungeon);
+    marker.classList.toggle('cleared', index + 1 < game.encounter || (index + 1 === game.encounter && game.phase === 'victory'));
+    marker.classList.toggle('current', index + 1 === game.encounter && game.phase !== 'victory');
+  }
   if (profileDialog.open) renderProfile();
   for (const member of Object.values(party)) {
     el(member.actor).classList.toggle('down', !dungeon && game.blocked);
@@ -657,32 +833,40 @@ function render() {
   el('spin').disabled = Boolean(dungeon) || game.spinning || pending.length > 0 || game.chips < batchCost;
   el('autoSpin').setAttribute('aria-pressed', String(game.autoSpin));
   el('autoSpin').textContent = game.autoSpin ? '자동 정지' : '자동 돌리기';
-  el('autoStatus').hidden = !game.autoSpin;
-  setCurrencyText('autoStatus', dungeon ? '던전 진행 중 · 자동 대기' : pending.length ? '장비 결정을 기다리는 중'
-    : !game.spinning && game.essence >= cost ? '강화 가능 · 자동 돌리기 일시정지'
-    : !game.spinning && game.chips < batchCost ? '잔향 부족 · 자동 대기' : '자동 돌리기 켜짐');
+  el('autoStatus').hidden = !game.autoSpin && !game.autoStoppedForEcho;
+  setCurrencyText('autoStatus', game.autoStoppedForEcho ? '잔향 부족 · 자동 돌리기 종료'
+    : dungeon ? '던전 진행 중 · 자동 대기' : pending.length ? '장비 결정을 기다리는 중'
+    : !game.spinning && game.essence >= cost ? '강화 가능 · 자동 돌리기 일시정지' : '자동 돌리기 켜짐');
   el('upgrade').disabled = Boolean(dungeon) || game.spinning || game.essence < cost;
   for (const part of symbols) {
     const item = game.equipped[part];
-    const {detail, badge} = gearRows[part];
+    const {row, detail, badge, tile, rank} = gearRows[part];
+    row.disabled = tile.disabled = !item || game.spinning || Boolean(dungeon);
     const label = item ? item.label + ' · ' + equipmentStatLabel(item) : '비어 있음';
     if (detail.textContent !== label) detail.textContent = label;
+    const tileLabel = item ? part + ' · ' + rarityNames[item.rarity] + ' ' + item.rank + '등급' : part + ' · 비어 있음';
+    if (tile.title !== tileLabel) {
+      tile.title = tileLabel;
+      tile.setAttribute('aria-label', tileLabel);
+      tile.dataset.rarity = item ? String(item.rarity) : '';
+      rank.textContent = item ? item.rank + '등급' : '—';
+    }
     if (badge.dataset.rarity !== (item ? String(item.rarity) : undefined)) showRarity(badge, item);
   }
   el('reopen').hidden = pending.length === 0 || game.spinning || Boolean(dungeon);
   el('reopen').textContent = '획득 장비 ' + pending.length + '개 비교';
-  const training = !dungeon && game.challengeStage !== null;
-  el('training').hidden = !training;
-  el('trainingNote').textContent = training ? stage + '단계 반복 전투 중' : '';
-  el('challenge').textContent = training ? game.challengeStage + '단계 도전' : '도전';
-  el('challenge').disabled = game.blocked;
+  const canRetryBoss = !dungeon && game.bossRetry && (!enemy.boss || game.blocked);
+  el('training').hidden = !canRetryBoss;
+  el('trainingNote').textContent = canRetryBoss ? stage + '스테이지 반복 전투' : '';
   el('restart').disabled = game.spinning || Boolean(dungeon);
   el('benchmark').disabled = game.spinning || Boolean(dungeon);
-  el('benchmark').textContent = game === normal ? '100단계 시험' : '일반 플레이로 돌아가기';
+  el('benchmark').textContent = game === normal ? '100스테이지 시험' : '일반 플레이로 돌아가기';
   el('mode').textContent = game === normal ? '' : '시험 전용 진행 상황';
 }
 function clearTargetEffects() {
-  for (const id of ['warriorHit', 'witchHit']) {
+  el('fireballCast').classList.remove('show');
+  el('heavyStrikeCast').classList.remove('show');
+  for (const id of ['warriorHit', 'witchHit', 'fireballHit', 'heavyStrikeHit']) {
     el(id).classList.remove('show');
     el(id).textContent = '';
   }
@@ -695,6 +879,29 @@ function resetFight() {
   game.phase = 'approach';
   game.phaseMs = 0;
   game.blocked = false;
+}
+function resetCombatScene() {
+  game.hp = maxHp();
+  game.healingMs = 0;
+  game.witchMana = maxMana;
+  game.manaRegenMs = 0;
+  game.fireballCharge = 0;
+  game.fireballRemainingMs = 0;
+  game.heavyStrikeCharge = 0;
+  game.heavyStrikeRemainingMs = 0;
+  for (const id of ['heroActor', 'witchActor', 'enemyActor']) {
+    el(id).classList.remove('attack', 'hit', 'arrive', 'down');
+  }
+  el('heroActorImpact').classList.remove('show');
+  el('heroActorImpact').textContent = '';
+  el('witchSpeech').hidden = true;
+  resetFight();
+}
+function resetTowerAtSceneBoundary() {
+  // A finished encounter already paid its reward before the scene changed.
+  if (game.phase === 'victory') advanceTowerEncounter();
+  else if (game.blocked) game.encounter = 1;
+  resetCombatScene();
 }
 function animate(id, ...classes) {
   const element = el(id);
@@ -736,10 +943,10 @@ function enterDungeon() {
   const stage = Number(el('dungeonStage').value);
   if (!Number.isInteger(stage) || stage < 1 || stage > game.dungeonStage) return;
   const steps = BigInt(stage - 1);
-  const maxHp = 450n * damagePrecision * 5n ** steps / 4n ** steps;
-  game.dungeon = {stage, remainingMs:dungeonDurationMs, crystal:{hp:maxHp,maxHp}, attackMs:{warrior:0,witch:0}};
+  const crystalHp = 450n * damagePrecision * 5n ** steps / 4n ** steps;
+  resetTowerAtSceneBoundary();
+  game.dungeon = {stage, remainingMs:dungeonDurationMs, crystal:{hp:crystalHp,maxHp:crystalHp}, attackMs:{warrior:0,witch:0}};
   dungeonDialog.close();
-  clearTargetEffects();
   render();
 }
 function advanceDungeon() {
@@ -749,7 +956,7 @@ function advanceDungeon() {
   const cleared = dungeon.crystal.hp === 0n;
   if (!cleared && dungeon.remainingMs > 0) return;
   game.dungeon = null;
-  clearTargetEffects();
+  resetCombatScene();
   if (cleared) {
     const reward = dungeonReward(dungeon.stage);
     game.chips += reward;
@@ -759,7 +966,36 @@ function advanceDungeon() {
     showDungeonMenu(dungeon.stage + '단계 · 시간 초과');
   }
 }
+function tryFireball(enemy) {
+  if (enemy.hp === 0n || game.fireballCharge < fireballHits || game.witchMana < fireballCost || game.fireballRemainingMs > 0) return;
+  game.witchMana -= fireballCost;
+  game.fireballRemainingMs = fireballCooldownMs;
+  game.fireballCharge = 0;
+  const wand = game.equipped[party.witch.weapon];
+  const [min, max] = hitDamageRange(wand);
+  const damage = randomHitDamage(min * 3n, max * 3n);
+  enemy.hp = enemy.hp > damage ? enemy.hp - damage : 0n;
+  animate('witchActor', 'attack');
+  animate('enemyActor', 'hit');
+  el('fireballHit').textContent = '파이어볼 −' + formatHitPopup(damage);
+  animate('fireballCast', 'show');
+}
+function tryHeavyStrike(enemy) {
+  if (enemy.hp === 0n || game.heavyStrikeCharge < heavyStrikeHits || game.heavyStrikeRemainingMs > 0) return;
+  game.heavyStrikeCharge = 0;
+  game.heavyStrikeRemainingMs = heavyStrikeCooldownMs;
+  const weapon = game.equipped[party.warrior.weapon];
+  const [min, max] = hitDamageRange(weapon);
+  const damage = randomHitDamage(min * 2n, max * 2n);
+  enemy.hp = enemy.hp > damage ? enemy.hp - damage : 0n;
+  animate('heroActor', 'attack');
+  animate('enemyActor', 'hit');
+  el('heavyStrikeHit').textContent = '강타 −' + formatHitPopup(damage);
+  animate('heavyStrikeCast', 'show');
+}
 function advancePartyAttacks(enemy, attackMs) {
+  tryFireball(enemy);
+  tryHeavyStrike(enemy);
   for (const [id, member] of Object.entries(party)) {
     if (enemy.hp === 0n) break;
     const weapon = game.equipped[member.weapon];
@@ -774,9 +1010,37 @@ function advancePartyAttacks(enemy, attackMs) {
     animate('enemyActor', 'hit');
     el(id + 'Hit').textContent = member.name + ' −' + formatHitPopup(damage);
     animate(id + 'Hit', 'show');
+    if (id === 'warrior') {
+      game.fireballCharge = Math.min(fireballHits, game.fireballCharge + 1);
+      tryFireball(enemy);
+    } else {
+      game.heavyStrikeCharge = Math.min(heavyStrikeHits, game.heavyStrikeCharge + 1);
+      tryHeavyStrike(enemy);
+    }
   }
 }
+function advanceTowerEncounter() {
+  if (game.enemy.boss) {
+    game.stage++;
+    game.bossRetry = false;
+    enterStage();
+    return;
+  }
+  if (game.encounter === monstersPerStage && !game.bossRetry) {
+    beginBossFight();
+    return;
+  }
+  game.encounter = game.encounter === monstersPerStage ? 1 : game.encounter + 1;
+  resetFight();
+}
 function advanceCombat() {
+  game.fireballRemainingMs = Math.max(0, game.fireballRemainingMs - combatStepMs);
+  game.heavyStrikeRemainingMs = Math.max(0, game.heavyStrikeRemainingMs - combatStepMs);
+  game.manaRegenMs += combatStepMs;
+  if (game.manaRegenMs >= 1000) {
+    game.manaRegenMs -= 1000;
+    game.witchMana = Math.min(maxMana, game.witchMana + 4);
+  }
   if (game.dungeon) {
     advanceDungeon();
     return;
@@ -784,10 +1048,6 @@ function advanceCombat() {
   game.phaseMs += combatStepMs;
   if (game.blocked) {
     if (game.phaseMs < 600) return;
-    if (game.challengeStage === null) {
-      game.challengeStage = game.stage;
-      game.stage = Math.max(1, game.stage - 1);
-    }
     enterStage();
     return;
   }
@@ -799,14 +1059,7 @@ function advanceCombat() {
   }
   if (game.phase === 'victory') {
     if (game.phaseMs < 500) return;
-    const totalEncounters = monstersPerStage + (game.stage % bossInterval === 0 ? 1 : 0);
-    if (game.encounter === totalEncounters) {
-      if (game.challengeStage === null) game.stage++;
-      game.encounter = 1;
-    } else {
-      game.encounter++;
-    }
-    resetFight();
+    advanceTowerEncounter();
     return;
   }
   if (game.phase === 'approach') {
@@ -824,11 +1077,12 @@ function advanceCombat() {
     game.phaseMs = 0;
     return;
   }
-  if (game.combatMs % (enemy.rush ? 500 : 1000) === 0) {
+  if (game.combatMs % enemy.intervalMs === 0) {
     const damage = enemy.damage < game.hp ? enemy.damage : game.hp;
     strike('enemyActor', 'heroActor', damage);
     game.hp -= damage;
     if (game.hp === 0n) {
+      if (enemy.boss) game.bossRetry = true;
       game.phase = 'defeat';
       game.phaseMs = 0;
       game.blocked = true;
@@ -907,10 +1161,15 @@ function startSpin(automatic = false) {
   const initialEssence = game.essence;
   let completed = 0;
   let result;
+  let featured;
   while (completed < requested) {
     game.chips -= spinCost();
     game.board = reels.map(randomSymbol);
     result = resolveSpin(game.board);
+    const rarity = Math.max(-1, ...game.winning.filter(value => value !== undefined));
+    if (rarity >= 1 && (!featured || rarity > featured.rarity)) {
+      featured = {rarity, board:game.board, winning:game.winning};
+    }
     completed++;
     if (!wasReady && game.essence >= cost) break;
   }
@@ -924,20 +1183,25 @@ function startSpin(automatic = false) {
       (gained ? ' · 마력정수 +' + gained : '') +
       (completed < requested ? ' · 강화 가능' : '');
   }
+  if (featured) {
+    game.board = featured.board;
+    game.winning = featured.winning;
+  }
   slotMessage('슬롯을 돌리는 중…');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   for (let column = 0; column < 3; column++) {
     const indices = [column, column + 3, column + 6];
+    const suspense = column === 2 && Boolean(featured) && !reduceMotion;
     const preview = () => indices.forEach(index => paintCell(index, randomSymbol()));
     const timer = reduceMotion ? null : setInterval(preview, 80);
     indices.forEach(index => {
       reels[index].classList.remove('win');
       reels[index].classList.toggle('rolling', !reduceMotion);
     });
-    setTimeout(() => {
-      if (timer !== null) clearInterval(timer);
+    const land = () => {
       indices.forEach(index => {
-        reels[index].classList.remove('rolling');
+        reels[index].classList.remove('rolling', 'slow-reel');
+        reels[index].classList.toggle('reel-landed', suspense);
         paintCell(index, game.board[index]);
       });
       if (column === 2) {
@@ -945,6 +1209,7 @@ function startSpin(automatic = false) {
         paintBoard();
         const finish = () => {
           el('reels').classList.remove('jackpot');
+          indices.forEach(index => reels[index].classList.remove('reel-landed'));
           game.spinning = false;
           game.autoNextAt = performance.now() + 350;
           presentRewards();
@@ -960,12 +1225,33 @@ function startSpin(automatic = false) {
           finish();
         }
       }
+    };
+    setTimeout(() => {
+      if (timer !== null) clearInterval(timer);
+      if (!suspense) {
+        land();
+        return;
+      }
+      indices.forEach(index => reels[index].classList.add('slow-reel'));
+      setTimeout(preview, 150);
+      setTimeout(preview, 350);
+      setTimeout(land, 600);
     }, reduceMotion ? 0 : 330 + column * 160);
   }
   render();
 }
+function stopAutoIfUnaffordable() {
+  if (!game.autoSpin || game.spinning || game.chips >= BigInt(selectedSpinCount()) * spinCost()) return false;
+  game.autoSpin = false;
+  game.autoStoppedForEcho = true;
+  return true;
+}
 function maybeAutoSpin() {
-  if (!game.dungeon && !dungeonDialog.open && game.autoSpin && game.essence < upgradeCost(game.rank) && !dialog.open && !profileDialog.open && !oddsDialog.open && !restartDialog.open && performance.now() >= game.autoNextAt) {
+  if (stopAutoIfUnaffordable()) {
+    render();
+    return;
+  }
+  if (!game.dungeon && !dungeonDialog.open && game.autoSpin && game.essence < upgradeCost(game.rank) && !dialog.open && !profileDialog.open && !oddsDialog.open && !gearDialog.open && !itemDialog.open && !restartDialog.open && performance.now() >= game.autoNextAt) {
     startSpin(true);
   }
 }
@@ -984,6 +1270,7 @@ function presentRewards() {
     slotMessage('자동 분해 · 마력정수 +' + recovered + (game.pending.length ? ' · 교환할 장비 확인' : ''));
   }
   if (!game.pending.length && dialog.open) dialog.close();
+  stopAutoIfUnaffordable();
   render();
   showComparison();
 }
@@ -993,11 +1280,13 @@ el('openDungeon').addEventListener('click', () => showDungeonMenu());
 el('dungeonStage').addEventListener('change', renderDungeonReward);
 el('enterDungeon').addEventListener('click', enterDungeon);
 el('openOdds').addEventListener('click', () => oddsDialog.showModal());
+el('openGear').addEventListener('click', () => gearDialog.showModal());
 el('openProfile').addEventListener('click', () => {
   renderProfile();
   profileDialog.showModal();
 });
 el('autoSpin').addEventListener('click', () => {
+  game.autoStoppedForEcho = false;
   game.autoSpin = !game.autoSpin;
   render();
   maybeAutoSpin();
@@ -1040,15 +1329,15 @@ el('upgrade').addEventListener('click', () => {
 });
 function enterStage() {
   game.encounter = 1;
-  game.hp = maxHp();
-  game.healingMs = 0;
-  resetFight();
+  resetCombatScene();
+}
+function beginBossFight() {
+  game.encounter = monstersPerStage + 1;
+  resetCombatScene();
 }
 el('challenge').addEventListener('click', () => {
-  if (game.blocked || game.challengeStage === null) return;
-  game.stage = game.challengeStage;
-  game.challengeStage = null;
-  enterStage();
+  if (game.dungeon || !game.bossRetry || (game.enemy.boss && !game.blocked)) return;
+  beginBossFight();
   render();
 });
 const restartDialog = el('restartDialog');
@@ -1065,14 +1354,7 @@ el('confirmRestart').addEventListener('click', () => {
   game = normal;
   paintBoard();
   slotMessage(game.spinNote);
-  el('witchActor').classList.remove('attack');
-  for (const actor of ['heroActor', 'enemyActor']) {
-    el(actor).classList.remove('attack', 'hit', 'arrive');
-  }
-  for (const id of ['heroActorImpact', 'warriorHit', 'witchHit']) {
-    el(id).classList.remove('show');
-    el(id).textContent = '';
-  }
+  resetCombatScene();
   render();
   el('spin').focus();
 });
@@ -1081,6 +1363,7 @@ el('benchmark').addEventListener('click', () => {
   hidePowerChange();
   game.autoSpin = false;
   game = game === normal ? session(100) : normal;
+  resetTowerAtSceneBoundary();
   paintBoard();
   slotMessage(game.spinNote);
   render();
