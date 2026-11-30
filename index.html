@@ -17,12 +17,12 @@ button{font:inherit;cursor:pointer;border:1px solid #8a6a59;color:#f6ede4;backgr
 .fighters{overflow:hidden}
 .actor .sprite{transform-origin:center bottom}
 .fighters[data-phase="approach"] .fighter .actor{animation:hero-walk-in 940ms linear both}
-.fighters[data-phase="approach"] .foe .actor{animation:enemy-walk-in 940ms linear both}
+.fighters[data-phase="approach"] .foe .actor{animation:none}
 .fighters[data-phase="approach"] .leg,.fighters[data-phase="approach"] .arm{animation:stride 280ms ease-in-out infinite alternate}
 .fighters[data-phase="approach"] .leg.second{animation-direction:alternate-reverse}
 .fighters[data-phase="victory"] .foe .actor{animation:fall 440ms ease-in forwards}
 @keyframes hero-walk-in{from{translate:-100% 0}to{translate:0 0}}
-@keyframes enemy-walk-in{from{translate:150% 0}to{translate:0 0}}
+
 @keyframes stride{from{rotate:-19deg}to{rotate:19deg}}
 @keyframes fall{to{opacity:0;rotate:23deg;translate:22px 12px}}
 .reels{position:relative}
@@ -151,27 +151,28 @@ summary{cursor:pointer;min-height:32px;color:#f5cd8c;font-weight:bold}.gear-grou
 .monster-health .hp{width:calc(var(--monster-art-height) * 440 / 404 * var(--monster-scale,1));height:5px;margin:2px auto}
 .warrior-health strong,.monster-health strong{font-size:11px;line-height:13px}
 .warrior-health small,.monster-health small{font-size:10px;line-height:11px;white-space:nowrap}
-.fighter .impact{top:46%;z-index:2}.fighter.party .impact{left:60%}
+.fighter .impact{top:auto;z-index:2;transform:translateX(-50%)}
+.fighter.party .impact{left:60%;bottom:calc(22.5% + var(--party-art-height) + 8px)}
+.foe .impact{bottom:calc(22.5% + var(--monster-art-height) * var(--monster-scale,1) + 8px)}
 @media(prefers-reduced-motion:reduce){.fighters[data-phase="approach"]::before,.fighters[data-phase="approach"]::after{animation:none}}
 
-.foe .impact{left:50%;font-size:clamp(12px,3.5vw,18px);font-weight:900;white-space:nowrap;transform:translateX(-50%);background:#171324d9;border-radius:5px;padding:1px 5px;line-height:1.12}
-.foe .damage-warrior{top:27%;color:#ffb29f}
-.foe .damage-witch{top:42%;color:#ffe393}
+.foe .impact{--hit-font-size:clamp(12px,3.5vw,18px);font-size:var(--hit-font-size);font-weight:900;white-space:nowrap;transform:translateX(-50%);background:#171324d9;border-radius:5px;padding:1px 5px;line-height:1.12}
+.foe .impact{left:50%}
+.foe .damage-warrior,.foe .skill-heavy{color:#fff0df}
+.foe .damage-witch,.foe .skill-fire{color:#8ce4ff}
 .fireball-effects{position:absolute;inset:0;z-index:5;pointer-events:none;--cast-size:clamp(26px,8vw,43px);--cast-height:calc(22.5% + var(--party-art-height) * .55);--impact-height:calc(22.5% + var(--monster-art-height) * .65)}
 .arena:has(.training:not([hidden])) .fireball-effects{translate:0 -18px}
 .fighters:has(.foe[data-boss="true"]) .fireball-effects{--impact-height:calc(22.5% + var(--monster-art-height))}
-.fireball-projectile,.fireball-burst,#fireballHit{position:absolute;opacity:0;transform:translate(-50%,50%)}
+.fireball-projectile,.fireball-burst{position:absolute;opacity:0;transform:translate(-50%,50%)}
 .fireball-projectile{left:16%;bottom:var(--cast-height);width:var(--cast-size);height:var(--cast-size);border-radius:50%;background:radial-gradient(circle at 65% 43%,#fff 7%,#fff0a6 24%,#ffb94e 45%,#ff5733 70%,#bc232c 83%);box-shadow:0 0 13px #ffdc8c,0 0 26px #ff652f}
 .fireball-projectile::before,.fireball-projectile::after{content:"";position:absolute;right:54%;top:18%;width:210%;height:65%;clip-path:polygon(0 50%,32% 34%,18% 19%,71% 9%,100% 0,100% 100%,53% 89%,63% 72%);background:linear-gradient(90deg,transparent,#ff5233 50%,#ffcb63)}
 .fireball-projectile::after{top:37%;height:32%;width:160%;background:linear-gradient(90deg,transparent,#ffab39 54%,#fff6b0)}
-.fireball-burst{left:78%;bottom:var(--impact-height);width:clamp(78px,22vw,122px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff9d2 5%,#ffc246 24%,#fa5525 39%,#fa552500 64%)}
+.fireball-burst{left:var(--hit-x,78%);bottom:calc(var(--impact-height) + var(--hit-depth,0%));width:clamp(78px,22vw,122px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff9d2 5%,#ffc246 24%,#fa5525 39%,#fa552500 64%)}
 .fireball-burst::before,.fireball-burst::after{content:"";position:absolute;inset:8%;border:2px solid #ffd186;border-radius:50%;box-shadow:0 0 10px #ff7732,inset 0 0 10px #ff7732}
 .fireball-burst::after{inset:0;border:0;background:repeating-conic-gradient(transparent 0deg 27deg,#ffd966 29deg 32deg,transparent 34deg 58deg);mask-image:radial-gradient(transparent 35%,#000 60%,transparent 72%);box-shadow:none}
-#fireballHit{left:78%;bottom:calc(var(--impact-height) + 21px);padding:1px 5px;border:1px solid #d36a46;border-radius:5px;background:#171324eb;color:#ffd59e;white-space:nowrap;font-size:clamp(13px,3.6vw,20px);font-weight:900;line-height:1.15;text-shadow:0 1px #4b2132}
 .fireball-effects.show .fireball-projectile{animation:fireball-flight .27s ease-in both}
 .fireball-effects.show .fireball-burst{animation:fireball-burst .33s .24s ease-out both}
-.fireball-effects.show #fireballHit{animation:fireball-number .47s .24s ease-out both}
-@keyframes fireball-flight{0%{opacity:1;scale:.7}80%{opacity:1}100%{left:78%;bottom:var(--impact-height);opacity:0;scale:1.25}}
+@keyframes fireball-flight{0%{opacity:1;scale:.7}80%{opacity:1}100%{left:var(--hit-x,78%);bottom:calc(var(--impact-height) + var(--hit-depth,0%));opacity:0;scale:1.25}}
 @keyframes fireball-burst{0%{opacity:1;scale:.35}28%{opacity:1;scale:1}100%{opacity:0;scale:1.5}}
 @keyframes fireball-number{0%{opacity:0}20%,55%{opacity:1}100%{opacity:0;translate:0 -22px}}
 .skill-hud{position:absolute;z-index:2;bottom:23px;left:50%;translate:-50% 0;display:flex;gap:7px}
@@ -185,11 +186,9 @@ summary{cursor:pointer;min-height:32px;color:#f5cd8c;font-weight:bold}.gear-grou
 .heavy-strike-effects{position:absolute;inset:0;z-index:6;pointer-events:none;--impact-height:calc(22.5% + var(--monster-art-height) * .65)}
 .arena:has(.training:not([hidden])) .heavy-strike-effects{translate:0 -18px}
 .fighters:has(.foe[data-boss="true"]) .heavy-strike-effects{--impact-height:calc(22.5% + var(--monster-art-height))}
-.heavy-strike-slash,#heavyStrikeHit{position:absolute;left:78%;bottom:var(--impact-height);opacity:0;transform:translate(-50%,50%)}
+.heavy-strike-slash{position:absolute;left:var(--hit-x,78%);bottom:calc(var(--impact-height) + var(--hit-depth,0%));opacity:0;transform:translate(-50%,50%)}
 .heavy-strike-slash{width:clamp(85px,25vw,144px);aspect-ratio:1.15;background:linear-gradient(146deg,#fff9dd 25%,#ffca76 54%,#e77255 74%);clip-path:polygon(4% 89%,28% 52%,50% 32%,78% 14%,99% 6%,78% 30%,53% 48%,27% 71%,11% 91%,49% 70%,29% 84%,1% 99%);filter:drop-shadow(0 0 7px #ffcc89)}
-#heavyStrikeHit{bottom:calc(var(--impact-height) + 18px);padding:1px 5px;border:1px solid #cf9a65;border-radius:5px;background:#20162ced;color:#ffe7b9;font-weight:900;white-space:nowrap;font-size:clamp(13px,3.6vw,20px)}
 .heavy-strike-effects.show .heavy-strike-slash{animation:heavy-strike-slash .38s ease-out both}
-.heavy-strike-effects.show #heavyStrikeHit{animation:fireball-number .44s .08s ease-out both}
 @keyframes heavy-strike-slash{0%{opacity:0;scale:.45;rotate:-16deg}23%{opacity:1;scale:1}55%{opacity:.9}100%{opacity:0;scale:1.38;rotate:6deg}}
 .mana-hud{position:absolute;z-index:2;bottom:5px;left:50%;translate:-50% 0;display:grid;place-items:center;width:min(57%,245px);height:13px}
 #witchManaBar{grid-area:1/1;width:100%;height:100%;appearance:none;border:1px solid #668ab4;border-radius:20px;overflow:hidden;background:#141c35}
@@ -326,9 +325,9 @@ main{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 .slot-panel h2{font-size:16px}
 #forge{color:#d9c4ed;font-size:11px}
 .slot-console{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px}
-.slot-console .reels{width:85%;margin:0 auto}
-.slot-console .reels span{min-height:54px;font-size:26px}
-.slot-console .reels span small{font-size:12px}
+.slot-console .reels{width:42.5%;margin:0 auto;gap:2px;padding:3px}
+.slot-console .reels span{min-width:0;min-height:27px;padding:1px 0;font-size:13px}
+.slot-console .reels span small{font-size:8px;margin-top:1px}
 .slot-actions{width:85%;min-width:0}
 .slot-actions .spin-controls{grid-template-columns:minmax(0,1fr) auto}
 .slot-actions .spin-group #spin{padding-inline:4px;color:#fff8ff;background:linear-gradient(#7051b8,#503488);border-color:#ad8fdd;box-shadow:0 2px #2e2057;font-size:12px;white-space:normal}
@@ -352,6 +351,66 @@ main{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 #itemFormula{margin:5px 0;font-weight:800}
 #gearDialog .gear-groups{margin-top:8px}
 @media(max-width:340px){.slot-console{gap:6px}.equipment-tray{gap:7px;padding-inline:8px}.slot-actions #spinCount{padding-inline:3px}}
+.foe .skill-heavy,.foe .skill-fire{font-size:calc(var(--hit-font-size) * 1.2)}
+@keyframes still-skill-damage{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#foe .skill-heavy.show,#foe .skill-fire.show{animation:still-skill-damage .55s steps(1,end)!important}}
+.fighters.skill-hit-stop .actor,.fighters.skill-hit-stop .actor img{animation-play-state:paused!important}
+.fighters.skill-impact-shake{animation:skill-impact-shake 220ms ease-out}
+@keyframes skill-impact-shake{
+  0%,100%{translate:0 0}
+  20%{translate:-2px 0}
+  42%{translate:2px 0}
+  66%{translate:-1px 0}
+  82%{translate:1px 0}
+}
+
+.gold-balance{color:#ffe3a0}
+.gold-icon{display:inline-grid;place-items:center;flex:none;width:14px;height:14px;border:1px solid #ffe8a8;border-radius:50%;background:linear-gradient(145deg,#ffd87a,#ad691c);box-shadow:inset 0 0 0 2px #e1a945}
+.gold-icon::after{content:"";width:4px;height:4px;border-radius:1px;background:#fff0b1;rotate:45deg}
+.foe .gold-drop{position:absolute;z-index:4;left:50%;bottom:22.5%;width:15px;height:15px;opacity:0;pointer-events:none;transform:translateX(-50%)}
+.foe .gold-drop.show{animation:coin-drop 480ms ease-out}
+@keyframes coin-drop{
+  0%{opacity:1;translate:-3px -34px;rotate:-35deg;scale:.65}
+  36%{opacity:1;translate:5px 0;rotate:40deg;scale:1}
+  57%{opacity:1;translate:9px -9px;rotate:70deg}
+  76%,90%{opacity:1;translate:12px 0;rotate:90deg}
+  100%{opacity:0;translate:12px 0;rotate:90deg}
+}
+@keyframes still-coin-drop{0%,75%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.foe .gold-drop.show{animation:still-coin-drop 480ms ease-out!important}}
+
+.fighters::after{top:65%;background:
+  repeating-conic-gradient(from -47deg at 50% -170%,transparent 0deg 10deg,#171a30a8 10.25deg 10.75deg,transparent 11deg 18deg),
+  linear-gradient(to bottom,transparent 0 15%,#2421349c 16% 17%,transparent 18% 38%,#242134ab 39% 40%,transparent 41% 69%,#211b318c 70% 72%,transparent 73%),
+  linear-gradient(to bottom,#4f50647a,#847489c9 24%,#514561ec 82%);
+  background-size:220px 100%,100% 100%,100% 100%;animation:stone-perspective 950ms linear infinite paused}
+.fighters[data-phase="approach"]::after{animation:stone-perspective 950ms linear infinite}
+@keyframes stone-perspective{to{background-position:-220px 0,0 0,0 0}}
+.fighter.foe-extra{right:-12%;z-index:-1}
+.foe-extra .actor,.foe-extra .gold-drop{bottom:26.5%}
+.foe-extra .impact{bottom:calc(26.5% + var(--monster-art-height) + 8px)}
+.foe-extra .monster-health{top:73%}
+.foe-extra .monster-health .hp{width:min(10vw,49px)}
+.foe-extra .actor img{filter:brightness(.85) saturate(.85)}
+.fighters .foe[data-defeated="true"] .actor{animation:fall 440ms ease-in forwards}
+.foe[data-defeated="true"] .monster-health{visibility:hidden}
+
+.fighters::before{z-index:-3}
+.fighters::after{z-index:-2}
+.fighter.foe,.fighter.foe-extra{right:calc(79% - var(--foe-x,41%));z-index:0;transition:right .24s ease-out}
+.foe-extra .actor,.foe-extra .gold-drop{bottom:calc(22.5% + var(--foe-depth,0%))}
+.foe-extra .impact{bottom:calc(22.5% + var(--foe-depth,0%) + var(--monster-art-height) + 8px)}
+.foe-extra .monster-health{top:calc(77% - var(--foe-depth,0%))}
+.fighters .fighter.foe[data-entering="true"]{animation:monster-enter 1900ms linear both}
+.fighters .foe[data-entering="true"] .actor img,.fighters[data-marching="true"] .party .actor img{animation:chibi-step .24s ease-in-out infinite}
+.fighters[data-marching="true"]::before,.fighters[data-marching="true"]::after{animation-play-state:running}
+.fighters[data-marching="true"] .party .actor{animation:none}
+@keyframes monster-enter{from{translate:250% 0}to{translate:0 0}}
+.fighter.party{left:var(--party-advance,0%);transition:left 100ms linear}
+
+#witchBasicBolt{position:absolute;pointer-events:none;z-index:5;width:13px;height:7px;border-radius:50%;background:linear-gradient(90deg,#479bff11,#8ce4ff 44%,#e8fbff);box-shadow:0 0 9px #78cdff;transform:translate(-50%,-50%);transition:left 100ms linear,top 100ms linear}
+.fighters .party .witch.ranged-attack img,.fighters[data-marching="true"] .party .witch.ranged-attack img{animation:chibi-cast .3s ease-out}
+.fighter.foe[data-defeated="true"]{translate:var(--defeat-shift,0%) 0}
 </style>
 </head>
 <body>
@@ -363,9 +422,9 @@ main{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 <span class="profile-portraits"><img src="assets/tower-warrior-chibi.webp" alt=""><img src="assets/tower-witch-chibi.webp" alt=""></span>
 <span class="profile-score"><small>팀 전투력</small><strong id="teamPower"></strong></span>
 </button>
-<div class="wallet"><span class="currency-balance"><img class="currency-icon" src="assets/currency-echo.png" alt="잔향"><span id="chips">0</span></span></div>
+<div class="wallet"><span class="currency-balance"><img class="currency-icon" src="assets/currency-echo.png" alt="잔향"><span id="chips">0</span></span><span class="currency-balance gold-balance"><span class="gold-icon" aria-hidden="true"></span><span id="gold">0</span> 골드</span></div>
 </header>
-<div class="battle-route"><strong class="tag" id="stage"></strong><div id="stageProgress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="boss-mark"></i></div></div>
+<div class="battle-route"><strong class="tag" id="stage"></strong><div id="stageProgress" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="boss-mark"></i></div></div>
 <div class="fighters" id="fightScene">
 <div class="fighter party">
 <div class="actor witch" id="witchActor"><img src="assets/tower-witch-chibi.webp" alt=""><span class="witch-speech" id="witchSpeech" hidden>라미!</span></div>
@@ -373,9 +432,18 @@ main{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 <span class="impact" id="heroActorImpact" aria-hidden="true"></span>
 <div class="warrior-health" id="warriorHealth"><strong>전사</strong><div class="hp" aria-hidden="true"><span id="heroBar"></span></div><small id="heroHp"></small></div>
 </div>
-<div class="fighter foe" id="foe"><div class="actor" id="enemyActor" aria-hidden="true"><img id="towerMonsterArt" src="assets/tower-monster-chibi.webp" alt=""><img id="towerBossArt" src="assets/tower-boss-obsidian.png" alt="" hidden><div id="dungeonCrystal" hidden></div></div><span class="impact damage-warrior" id="warriorHit" aria-hidden="true"></span><span class="impact damage-witch" id="witchHit" aria-hidden="true"></span><div id="monsterHealth" class="monster-health"><strong id="enemy"></strong><div class="hp" aria-hidden="true"><span id="enemyBar"></span></div><small id="enemyHp"></small></div></div>
-<div class="fireball-effects" id="fireballCast" aria-hidden="true"><span class="fireball-projectile"></span><span class="fireball-burst"></span><span id="fireballHit"></span></div>
-<div class="heavy-strike-effects" id="heavyStrikeCast" aria-hidden="true"><span class="heavy-strike-slash"></span><span id="heavyStrikeHit"></span></div>
+<div class="fighter foe" id="foe"><div class="actor" id="enemyActor" aria-hidden="true"><img id="towerMonsterArt" src="assets/tower-monster-chibi.webp" alt=""><img id="towerBossArt" src="assets/tower-boss-obsidian.png" alt="" hidden><div id="dungeonCrystal" hidden></div></div><span class="impact damage-warrior" id="warriorHit" aria-hidden="true"></span><span class="impact damage-witch" id="witchHit" aria-hidden="true"></span><span class="impact skill-heavy" id="heavyStrikeHit" aria-hidden="true"></span><span class="impact skill-fire" id="fireballHit" aria-hidden="true"></span><span class="gold-drop gold-icon" id="goldDrop" aria-hidden="true"></span><div id="monsterHealth" class="monster-health"><strong id="enemy"></strong><div class="hp" aria-hidden="true"><span id="enemyBar"></span></div><small id="enemyHp"></small></div></div>
+
+<template id="foeExtra"><div class="fighter foe foe-extra" hidden>
+<div class="actor" id="enemyExtraActor" aria-hidden="true"><img src="assets/tower-monster-chibi.webp" alt=""></div>
+<span class="impact damage-warrior" id="warriorHitExtra" aria-hidden="true"></span><span class="impact damage-witch" id="witchHitExtra" aria-hidden="true"></span>
+<span class="impact skill-heavy" id="heavyStrikeHitExtra" aria-hidden="true"></span><span class="impact skill-fire" id="fireballHitExtra" aria-hidden="true"></span>
+<span class="gold-drop gold-icon" id="goldDropExtra" aria-hidden="true"></span>
+<div class="monster-health"><div class="hp" aria-hidden="true"><span id="enemyExtraBar"></span></div><small id="enemyExtraHp"></small></div>
+</div></template>
+<span id="witchBasicBolt" aria-hidden="true" hidden></span>
+<div class="fireball-effects" id="fireballCast" aria-hidden="true"><span class="fireball-projectile"></span><span class="fireball-burst"></span></div>
+<div class="heavy-strike-effects" id="heavyStrikeCast" aria-hidden="true"><span class="heavy-strike-slash"></span></div>
 </div>
 <div class="skill-hud" aria-label="연계 스킬"><div class="heavy-strike-icon" id="heavyStrikeIcon" role="img" aria-label="강타" title="강타 · 마녀 타격 3회"><span id="heavyStrikeCooldown" aria-hidden="true" hidden></span><span id="heavyStrikeCharge" aria-hidden="true"></span></div><div class="fireball-icon" id="fireballIcon" role="img" aria-label="파이어볼" title="파이어볼 · 전사 타격 5회"><span id="fireballCooldown" aria-hidden="true" hidden></span><span id="fireballCharge" aria-hidden="true"></span></div></div>
 <div class="mana-hud"><progress id="witchManaBar" max="100" value="100" aria-label="마녀 마나"></progress><span id="witchMana" aria-hidden="true"></span></div>
@@ -467,8 +535,8 @@ main{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 <dialog id="profileDialog" aria-labelledby="profileTitle">
 <h2 id="profileTitle">캐릭터 능력치</h2>
 <div class="profile-grid">
-<section class="profile-card"><h3><img src="assets/tower-warrior-chibi.webp" alt="">전사</h3><dl><div><dt>현재 / 최대 체력</dt><dd id="warriorHealthStat"></dd></div><div><dt>1회 피해</dt><dd id="warriorHitStat"></dd></div><div><dt>초당 공격</dt><dd id="warriorSpeedStat"></dd></div><div><dt>평균 초당 피해</dt><dd id="warriorDpsStat"></dd></div></dl></section>
-<section class="profile-card"><h3><img src="assets/tower-witch-chibi.webp" alt="">마녀</h3><dl><div><dt>전사 초당 회복</dt><dd id="witchRegenStat"></dd></div><div><dt>마나</dt><dd id="witchManaStat"></dd></div><div><dt>1회 피해</dt><dd id="witchHitStat"></dd></div><div><dt>초당 공격</dt><dd id="witchSpeedStat"></dd></div><div><dt>평균 초당 피해</dt><dd id="witchDpsStat"></dd></div></dl></section>
+<section class="profile-card"><h3><img src="assets/tower-warrior-chibi.webp" alt="">전사</h3><dl><div><dt>현재 / 최대 체력</dt><dd id="warriorHealthStat"></dd></div><div><dt>1회 피해</dt><dd id="warriorHitStat"></dd></div><div><dt>초당 공격</dt><dd id="warriorSpeedStat"></dd></div><div><dt>초당 피해</dt><dd id="warriorDpsStat"></dd></div></dl></section>
+<section class="profile-card"><h3><img src="assets/tower-witch-chibi.webp" alt="">마녀</h3><dl><div><dt>전사 초당 회복</dt><dd id="witchRegenStat"></dd></div><div><dt>마나</dt><dd id="witchManaStat"></dd></div><div><dt>1회 피해</dt><dd id="witchHitStat"></dd></div><div><dt>초당 공격</dt><dd id="witchSpeedStat"></dd></div><div><dt>초당 피해</dt><dd id="witchDpsStat"></dd></div></dl></section>
 </div>
 <form method="dialog" class="dialog-actions"><button type="submit" autofocus>닫기</button></form>
 </dialog>
@@ -505,7 +573,7 @@ function power(stage) {
   const tier = Math.floor((stage - 1) / 5);
   return (5n + BigInt((stage - 1) % 5)) * (2n ** BigInt(tier));
 }
-const monstersPerStage = 5;
+const monstersPerStage = 4;
 function enemyAt(stage, encounter = 1) {
   const boss = encounter > monstersPerStage;
   const base = power(stage);
@@ -514,15 +582,44 @@ function enemyAt(stage, encounter = 1) {
   const maxHp = boss ? normalHp * 5n : normalHp;
   return {boss, maxHp, hp:maxHp, damage:boss ? normalDamage * 2n : normalDamage, intervalMs:boss ? 1200 : 1000};
 }
+const monsterRunMs = 1900;
+const witchRangeRatio = .78;
+const witchBoltMs = 300;
+const monsterFormation = [[39,0],[48,7],[47,-5],[56,10],[55,-4]];
+const minimumMonstersPerEncounter = 3;
+const maximumMonstersPerEncounter = 5;
+const normalMonstersPerStage = 16;
+function planStageMonsters() {
+  const counts = Array(monstersPerStage).fill(minimumMonstersPerEncounter);
+  const extraCount = normalMonstersPerStage - monstersPerStage * minimumMonstersPerEncounter;
+  for (let i = 0; i < extraCount; i++) {
+    const available = counts.flatMap((count, index) => count < maximumMonstersPerEncounter ? [index] : []);
+    const index = available[Math.floor(Math.random() * available.length)];
+    counts[index]++;
+  }
+  return counts;
+}
+function additionalMonsters(stage, encounter, counts) {
+  const count = counts[encounter - 1];
+  if (count === undefined) return [];
+  let entryAt = 0;
+  return Array.from({length:count - 1}, (_, index) => {
+    entryAt += 800 + Math.floor(Math.random() * 15) * 100;
+    return {...enemyAt(stage, encounter), slot:index + 1, entryAt};
+  });
+}
+function isInMelee(monster) {
+  return monster.hp > 0n && game.waveMs >= (monster.entryAt ?? 0) + monsterRunMs;
+}
 const rarityNames = ['일반','희귀','상급','전설','신화'];
 const rarityScale = [4n,5n,7n,12n,20n];
 const maxStatRoll = 2000;
 const statRollScale = 10000n;
 const baseHp = 70n * statRollScale;
 const offensePrecision = 40n * statRollScale;
-const weaponRangePrecision = 10n * offensePrecision;
-const damagePrecision = 10n * weaponRangePrecision;
-function gear(part, rank, rarity = 0, variant = 0, statRoll = 0) {
+const weaponAttackPrecision = 10n * offensePrecision;
+const damagePrecision = 10n * weaponAttackPrecision;
+function gear(part, rank, rarity = 0, variant = 0, statRoll = 0, rollWeapon = false) {
   const {stat, names, owner} = parts[part];
   const swift = stat === 'weapon' && variant === 1;
   const multiplier = stat === 'hp' ? 10n : stat === 'weapon' ? (swift ? 2n : 3n) : 1n;
@@ -532,7 +629,8 @@ function gear(part, rank, rarity = 0, variant = 0, statRoll = 0) {
   if (stat === 'weapon') {
     const steps = BigInt(rank - 1);
     const rolledValue = power(1) * itemScale * party[owner].weight * rollMultiplier;
-    value = rolledValue * 59n ** steps / 50n ** steps;
+    const attackCenter = rolledValue * 59n ** steps / 50n ** steps;
+    value = rollWeapon ? rollBetween(attackCenter * 9n, attackCenter * 11n) : attackCenter * 10n;
   } else {
     const baseValue = power(rank) * itemScale;
     value = stat === 'attack' ? baseValue * party[owner].weight * rollMultiplier : (baseValue / 4n) * rollMultiplier;
@@ -548,9 +646,10 @@ const heavyStrikeCooldownMs = 3000;
 function session(stage = 1) {
   const rank = Math.max(1, stage - 5);
   const armor = gear('전사 상의', rank);
+  const monsterCounts = planStageMonsters();
   const equipped = {'전사 무기':gear('전사 무기', rank), '마녀 무기':gear('마녀 무기', rank), '전사 상의':armor};
-  return {stage, encounter:1, bossRetry:false, witchMana:maxMana, manaRegenMs:0, fireballCharge:0, fireballRemainingMs:0, heavyStrikeCharge:0, heavyStrikeRemainingMs:0, chips:24n, essence:0n, dungeonStage:1, dungeon:null, rank, equipped, pending:[], autoSpin:false, autoStoppedForEcho:false, autoBatch:false, autoNextAt:0,
-    board:null, winning:[], spinNote:newOfferNote, enemy:enemyAt(stage), hp:armor.value + baseHp, healingMs:0, combatMs:0, attackMs:{warrior:0,witch:0}, phase:'approach', phaseMs:0, blocked:false, spinning:false};
+  return {stage, encounter:1, monsterCounts, bossRetry:false, witchMana:maxMana, manaRegenMs:0, fireballCharge:0, fireballRemainingMs:0, heavyStrikeCharge:0, heavyStrikeRemainingMs:0, chips:200n, gold:0n, essence:0n, dungeonStage:1, dungeon:null, rank, equipped, pending:[], autoSpin:false, autoStoppedForEcho:false, autoBatch:false, autoNextAt:0,
+    board:null, winning:[], spinNote:newOfferNote, enemy:enemyAt(stage), additionalEnemies:additionalMonsters(stage,1,monsterCounts), hp:armor.value + baseHp, healingMs:0, combatMs:0, waveMs:0, partyAdvance:0, witchCooldownMs:0, witchShot:null, attackMs:{warrior:0,witch:0}, phase:'approach', phaseMs:0, blocked:false, spinning:false};
 }
 const newOfferNote = '가운데 2개 일치 시 일반 장비 · 완성 줄 수에 따라 희귀도 상승';
 let normal = session();
@@ -558,6 +657,13 @@ let game = normal;
 const el = id => document.getElementById(id);
 const reels = [...el('reels').children];
 const stageProgress = [...el('stageProgress').children];
+const extraFoes = Array.from({length:4}, (_, index) => {
+  const foe = el('foeExtra').content.firstElementChild.cloneNode(true);
+  foe.querySelectorAll('[id]').forEach(node => {node.id += index + 1;});
+  el('fightScene').insertBefore(foe, el('fireballCast'));
+  return foe;
+});
+const hitIds = ['warriorHit','witchHit','fireballHit','heavyStrikeHit'];
 const gearRows = Object.fromEntries(symbols.map(part => {
   const row = document.createElement('button');
   row.className = 'rarity-card gear-item';
@@ -612,10 +718,7 @@ const healingRate = () => total('regen', 'witch');
 const attackInterval = item => (item.owner === 'witch' ? 1200 : 1000) / (item.swift ? 2 : 1);
 const personalBase = owner => baseDamage * party[owner].weight / 10n;
 const damageScale = owner => owner === 'witch' ? 12n : 10n;
-function weaponAttackRange(item) {
-  return [item.value * 9n, item.value * 11n];
-}
-function randomHitDamage(min, max) {
+function rollBetween(min, max) {
   const count = max - min + 1n;
   if (count === 1n) return min;
   if (count <= 9007199254740992n) return min + BigInt(Math.floor(Math.random() * Number(count)));
@@ -631,9 +734,9 @@ function randomHitDamage(min, max) {
   } while (offset >= count);
   return min + offset;
 }
-function hitDamageRange(item) {
+function hitDamage(item) {
   const base = personalBase(item.owner) * offensePrecision + total('attack', item.owner);
-  return weaponAttackRange(item).map(attack => (base * 10n + attack) * damageScale(item.owner));
+  return (base * 10n + item.value) * damageScale(item.owner);
 }
 function formatTenths(value, precision) {
   const tenths = (value * 10n + precision / 2n) / precision;
@@ -681,13 +784,12 @@ function upgradeCost(rank) {
 function comparisonValue(item, stat) {
   if (!item) return 0n;
   if (stat === 'weapon') {
-    const [min, max] = hitDamageRange(item);
-    return (min + max) * (6000n / BigInt(attackInterval(item)));
+    return hitDamage(item) * (12000n / BigInt(attackInterval(item)));
   }
   if (stat !== 'attack') return item.value;
   return item.value * 10n * damageScale(item.owner);
 }
-const formatWeaponAttack = value => formatTenths(value, weaponRangePrecision);
+const formatWeaponAttack = value => formatTenths(value, weaponAttackPrecision);
 function showRarity(badge, item) {
   badge.hidden = !item;
   if (!item) {
@@ -701,7 +803,7 @@ function showRarity(badge, item) {
   badge.textContent = rarityNames[item.rarity];
 }
 function equipmentStatLabel(item) {
-  if (item.stat === 'weapon') return '무기 공격력 ' + weaponAttackRange(item).map(formatWeaponAttack).join('~');
+  if (item.stat === 'weapon') return '무기 공격력 ' + formatWeaponAttack(item.value);
   const value = item.stat === 'attack' ? formatTenths(item.value, offensePrecision) : formatHealthStat(item.value);
   const metric = item.stat === 'hp' ? '최대 체력' : item.stat === 'regen' ? '초당 회복' : '공격력';
   return '+' + value + ' ' + metric;
@@ -717,7 +819,7 @@ function comparisonCard(prefix, item, stat) {
   if (isWeapon) {
     const attacksPerSecond = (1000 / attackInterval(item)).toFixed(2);
     const weaponDps = item.value * (12000n / BigInt(attackInterval(item)));
-    headline.textContent = formatTenths(weaponDps, 12n * offensePrecision) + ' 무기 초당 피해';
+    headline.textContent = formatTenths(weaponDps, 12n * weaponAttackPrecision) + ' 무기 초당 피해';
     detail.textContent = [
       '초당 공격 ' + attacksPerSecond + '회',
       equipmentStatLabel(item),
@@ -773,7 +875,7 @@ function renderProfile() {
   el('witchManaStat').textContent = game.witchMana + ' / ' + maxMana;
   for (const [id, member] of Object.entries(party)) {
     const weapon = game.equipped[member.weapon];
-    el(id + 'HitStat').textContent = hitDamageRange(weapon).map(formatDamage).join('~');
+    el(id + 'HitStat').textContent = formatDamage(hitDamage(weapon));
     el(id + 'SpeedStat').textContent = (1000 / attackInterval(weapon)).toFixed(2) + '회';
     el(id + 'DpsStat').textContent = formatDps(comparisonValue(weapon, 'weapon'));
   }
@@ -787,21 +889,76 @@ function renderSkillCooldown(id, name, charge, requiredHits, remainingMs, durati
   cooldown.style.setProperty('--skill-sweep', 360 * (1 - remainingMs / durationMs) + 'deg');
   el(id + 'Icon').setAttribute('aria-label', name + ' · 타격 ' + charge + '/' + requiredHits + (seconds ? ' · 재사용 대기 ' + seconds + '초' : ''));
 }
+function positionFallenMonster(node, monster) {
+  node.style.setProperty('--defeat-shift', (monster.defeatShift ?? 0) + '%');
+}
+function updateWitchBolt(shot) {
+  const bolt = el('witchBasicBolt');
+  bolt.hidden = !shot;
+  if (!shot) return;
+  const scene = el('fightScene').getBoundingClientRect();
+  const target = el(shot.target.slot ? 'enemyExtraActor' + shot.target.slot : 'enemyActor').getBoundingClientRect();
+  const caster = el('witchActor').getBoundingClientRect();
+  const progress = Math.min(1, (game.waveMs - shot.launchedAt + combatStepMs) / witchBoltMs);
+  const x = caster.left + caster.width * .65;
+  const y = caster.top + caster.height * .45;
+  if (!shot.visualStarted) {
+    shot.visualStarted = true;
+    bolt.style.transition = 'none';
+    bolt.style.left = (x - scene.left) + 'px';
+    bolt.style.top = (y - scene.top) + 'px';
+    void bolt.offsetWidth;
+    bolt.style.removeProperty('transition');
+  }
+  bolt.style.left = (x + (target.left + target.width / 2 - x) * progress - scene.left) + 'px';
+  bolt.style.top = (y + (target.top + target.height * .5 - y) * progress - scene.top) + 'px';
+}
 function render() {
   const {dungeon, stage, pending} = game;
   const enemy = dungeon?.crystal ?? game.enemy;
   el('chips').textContent = format(game.chips);
+  el('gold').textContent = format(game.gold);
   renderSkillCooldown('fireball', '파이어볼', game.fireballCharge, fireballHits, game.fireballRemainingMs, fireballCooldownMs);
   renderSkillCooldown('heavyStrike', '강타', game.heavyStrikeCharge, heavyStrikeHits, game.heavyStrikeRemainingMs, heavyStrikeCooldownMs);
   el('witchManaBar').value = game.witchMana;
   el('witchMana').textContent = '마나 ' + game.witchMana + '/' + maxMana;
   el('stage').textContent = dungeon
     ? '잔향의 회랑 ' + dungeon.stage + '단계 · ' + Math.ceil(dungeon.remainingMs / 1000) + '초'
-    : stage + '스테이지 · ' + (enemy.boss ? '보스' : '몬스터 ' + game.encounter + '/' + monstersPerStage);
+    : stage + '스테이지 · ' + (enemy.boss ? '보스 ' : '몬스터 ') + game.encounter + '/' + (monstersPerStage + 1);
   el('enemy').textContent = dungeon ? '거대한 잔향 수정' : enemy.boss ? '흑요석 가고일' : '석상 가고일';
   el('foe').dataset.boss = String(enemy.boss);
+  el('foe').dataset.defeated = String(enemy.hp === 0n);
+  const group = dungeon ? [] : game.additionalEnemies;
+  positionFallenMonster(el('foe'), enemy);
+  el('foe').dataset.entering = String(!dungeon && enemy.hp > 0n && game.waveMs < monsterRunMs);
+  el('fightScene').dataset.marching = String(!dungeon && game.phase !== 'victory' && !game.blocked && ![enemy, ...group].some(isInMelee));
+  const positionMonster = (node, x, depth) => {
+    node.style.setProperty('--foe-x', x + '%');
+    node.style.setProperty('--foe-depth', depth + '%');
+  };
+  positionMonster(el('foe'), dungeon ? 78 : enemy.boss ? 49 : monsterFormation[0][0], 0);
+  let livingPosition = enemy.hp > 0n ? 1 : 0;
+  extraFoes.forEach((node, index) => {
+    const monster = group[index];
+    node.hidden = !monster || monster.entryAt > game.waveMs;
+    if (node.hidden) return;
+    node.dataset.entering = String(monster.hp > 0n && !isInMelee(monster));
+    node.dataset.defeated = String(monster.hp === 0n);
+    positionFallenMonster(node, monster);
+    if (monster.hp > 0n) {
+      monster.position = livingPosition++;
+      positionMonster(node, ...monsterFormation[monster.position]);
+    }
+    health('enemyExtraBar' + monster.slot,'enemyExtraHp' + monster.slot,monster.hp,monster.maxHp,damagePrecision);
+  });
+  updateWitchBolt(dungeon ? null : game.witchShot);
+  if (group.length) {
+    const alive = group.filter(monster => monster.hp > 0n).length + Number(enemy.hp > 0n);
+    el('stage').textContent += ' · 남은 ' + alive + '마리';
+  }
   el('fightScene').dataset.phase = dungeon ? 'fight' : game.phase;
   el('fightScene').dataset.dungeon = String(Boolean(dungeon));
+  el('fightScene').style.setProperty('--party-advance', (dungeon ? 0 : game.partyAdvance) + '%');
   el('foe').dataset.dungeon = String(Boolean(dungeon));
   el('towerMonsterArt').hidden = Boolean(dungeon || enemy.boss);
   el('towerBossArt').hidden = Boolean(dungeon || !enemy.boss);
@@ -866,21 +1023,33 @@ function render() {
 function clearTargetEffects() {
   el('fireballCast').classList.remove('show');
   el('heavyStrikeCast').classList.remove('show');
-  for (const id of ['warriorHit', 'witchHit', 'fireballHit', 'heavyStrikeHit']) {
+  for (const id of [...hitIds, ...extraFoes.flatMap((_, index) => hitIds.map(id => id + 'Extra' + (index + 1)))]) {
     el(id).classList.remove('show');
     el(id).textContent = '';
   }
 }
 function resetFight() {
+  el('goldDrop').classList.remove('show');
+  extraFoes.forEach((node, index) => {
+    el('goldDropExtra' + (index + 1)).classList.remove('show');
+    el('enemyExtraActor' + (index + 1)).classList.remove('attack', 'hit');
+    node.dataset.defeated = 'false';
+  });
   game.enemy = enemyAt(game.stage, game.encounter);
+  game.additionalEnemies = additionalMonsters(game.stage, game.encounter, game.monsterCounts);
   clearTargetEffects();
   game.combatMs = 0;
+  game.waveMs = 0;
+  game.partyAdvance = 0;
+  game.witchCooldownMs = 0;
+  game.witchShot = null;
   game.attackMs = {warrior:0,witch:0};
   game.phase = 'approach';
   game.phaseMs = 0;
   game.blocked = false;
 }
 function resetCombatScene() {
+  clearSkillHitStop();
   game.hp = maxHp();
   game.healingMs = 0;
   game.witchMana = maxMana;
@@ -890,7 +1059,7 @@ function resetCombatScene() {
   game.heavyStrikeCharge = 0;
   game.heavyStrikeRemainingMs = 0;
   for (const id of ['heroActor', 'witchActor', 'enemyActor']) {
-    el(id).classList.remove('attack', 'hit', 'arrive', 'down');
+    el(id).classList.remove('attack', 'ranged-attack', 'hit', 'arrive', 'down');
   }
   el('heroActorImpact').classList.remove('show');
   el('heroActorImpact').textContent = '';
@@ -966,50 +1135,109 @@ function advanceDungeon() {
     showDungeonMenu(dungeon.stage + '단계 · 시간 초과');
   }
 }
+const skillHitStopMs = 300;
+let skillHitStopTimer;
+function clearSkillHitStop() {
+  clearTimeout(skillHitStopTimer);
+  el('fightScene').classList.remove('skill-hit-stop', 'skill-impact-shake');
+}
+function playSkillHitStop(event) {
+  if (!['fireball-burst', 'heavy-strike-slash'].includes(event.animationName)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  clearTimeout(skillHitStopTimer);
+  el('fightScene').classList.add('skill-hit-stop');
+  animate('fightScene', 'skill-impact-shake');
+  skillHitStopTimer = setTimeout(clearSkillHitStop, skillHitStopMs);
+}
+el('fireballCast').addEventListener('animationstart', playSkillHitStop);
+el('heavyStrikeCast').addEventListener('animationstart', playSkillHitStop);
+function applyPartyHit(enemy, attack, damage) {
+  enemy.hp = enemy.hp > damage ? enemy.hp - damage : 0n;
+  const id = attack + 'Hit' + (enemy.slot ? 'Extra' + enemy.slot : '');
+  animate(enemy.slot ? 'enemyExtraActor' + enemy.slot : 'enemyActor', 'hit');
+  el(id).textContent = '−' + formatHitPopup(damage);
+  animate(id, 'show');
+  if (enemy.hp === 0n && !game.dungeon) {
+    const elapsed = game.waveMs - (enemy.entryAt ?? 0);
+    enemy.defeatShift = 250 * Math.max(0, 1 - elapsed / monsterRunMs);
+    game.gold++;
+    animate(enemy.slot ? 'goldDropExtra' + enemy.slot : 'goldDrop', 'show');
+  }
+}
+function showSkillImpact(cast, enemy) {
+  const [x, depth] = enemy.slot ? monsterFormation[enemy.position ?? enemy.slot]
+    : [game.dungeon ? 78 : enemy.boss ? 49 : monsterFormation[0][0], 0];
+  el(cast).style.setProperty('--hit-x', x + '%');
+  el(cast).style.setProperty('--hit-depth', depth + '%');
+  animate(cast, 'show');
+}
 function tryFireball(enemy) {
   if (enemy.hp === 0n || game.fireballCharge < fireballHits || game.witchMana < fireballCost || game.fireballRemainingMs > 0) return;
   game.witchMana -= fireballCost;
   game.fireballRemainingMs = fireballCooldownMs;
   game.fireballCharge = 0;
   const wand = game.equipped[party.witch.weapon];
-  const [min, max] = hitDamageRange(wand);
-  const damage = randomHitDamage(min * 3n, max * 3n);
-  enemy.hp = enemy.hp > damage ? enemy.hp - damage : 0n;
+  const damage = hitDamage(wand) * 3n;
   animate('witchActor', 'attack');
-  animate('enemyActor', 'hit');
-  el('fireballHit').textContent = '파이어볼 −' + formatHitPopup(damage);
-  animate('fireballCast', 'show');
+  applyPartyHit(enemy, 'fireball', damage);
+  showSkillImpact('fireballCast', enemy);
 }
 function tryHeavyStrike(enemy) {
   if (enemy.hp === 0n || game.heavyStrikeCharge < heavyStrikeHits || game.heavyStrikeRemainingMs > 0) return;
   game.heavyStrikeCharge = 0;
   game.heavyStrikeRemainingMs = heavyStrikeCooldownMs;
   const weapon = game.equipped[party.warrior.weapon];
-  const [min, max] = hitDamageRange(weapon);
-  const damage = randomHitDamage(min * 2n, max * 2n);
-  enemy.hp = enemy.hp > damage ? enemy.hp - damage : 0n;
+  const damage = hitDamage(weapon) * 2n;
   animate('heroActor', 'attack');
-  animate('enemyActor', 'hit');
-  el('heavyStrikeHit').textContent = '강타 −' + formatHitPopup(damage);
-  animate('heavyStrikeCast', 'show');
+  applyPartyHit(enemy, 'heavyStrike', damage);
+  showSkillImpact('heavyStrikeCast', enemy);
 }
-function advancePartyAttacks(enemy, attackMs) {
+el('witchActor').addEventListener('animationend', event => {
+  if (event.animationName === 'chibi-cast') el('witchActor').classList.remove('ranged-attack');
+});
+function advanceRangedWitch(group) {
+  game.witchCooldownMs = Math.max(0, game.witchCooldownMs - combatStepMs);
+  const shot = game.witchShot;
+  if (shot && game.waveMs >= shot.launchedAt + witchBoltMs) {
+    game.witchShot = null;
+    if (shot.target.hp > 0n) {
+      applyPartyHit(shot.target, 'witch', shot.damage);
+      game.heavyStrikeCharge = Math.min(heavyStrikeHits, game.heavyStrikeCharge + 1);
+      if (isInMelee(shot.target)) tryHeavyStrike(shot.target);
+    }
+  }
+  if (game.witchShot || game.witchCooldownMs > 0) return;
+  const caster = el('witchActor').getBoundingClientRect();
+  const range = el('fightScene').clientWidth * witchRangeRatio;
+  const target = group.find(monster => {
+    if (monster.hp === 0n) return false;
+    const actor = el(monster.slot ? 'enemyExtraActor' + monster.slot : 'enemyActor');
+    const bounds = actor.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return false;
+    const dx = bounds.left + bounds.width / 2 - (caster.left + caster.width / 2);
+    const dy = bounds.top + bounds.height / 2 - (caster.top + caster.height / 2);
+    return Math.hypot(dx, dy) <= range;
+  });
+  if (!target) return;
+  const weapon = game.equipped[party.witch.weapon];
+  game.witchCooldownMs = attackInterval(weapon);
+  game.witchShot = {target, damage:hitDamage(weapon), launchedAt:game.waveMs};
+  animate('witchActor', 'ranged-attack');
+}
+function advancePartyAttacks(enemy, attackMs, includeWitch = true) {
   tryFireball(enemy);
   tryHeavyStrike(enemy);
   for (const [id, member] of Object.entries(party)) {
     if (enemy.hp === 0n) break;
+    if (!includeWitch && id === 'witch') continue;
     const weapon = game.equipped[member.weapon];
     attackMs[id] += combatStepMs;
     if (attackMs[id] < attackInterval(weapon)) continue;
     attackMs[id] = 0;
-    const [minDamage, maxDamage] = hitDamageRange(weapon);
-    const damage = randomHitDamage(minDamage, maxDamage);
+    const damage = hitDamage(weapon);
     if (damage === 0n) continue;
-    enemy.hp = enemy.hp > damage ? enemy.hp - damage : 0n;
     animate(member.actor, 'attack');
-    animate('enemyActor', 'hit');
-    el(id + 'Hit').textContent = member.name + ' −' + formatHitPopup(damage);
-    animate(id + 'Hit', 'show');
+    applyPartyHit(enemy, id, damage);
     if (id === 'warrior') {
       game.fireballCharge = Math.min(fireballHits, game.fireballCharge + 1);
       tryFireball(enemy);
@@ -1022,6 +1250,7 @@ function advancePartyAttacks(enemy, attackMs) {
 function advanceTowerEncounter() {
   if (game.enemy.boss) {
     game.stage++;
+    game.monsterCounts = planStageMonsters();
     game.bossRetry = false;
     enterStage();
     return;
@@ -1062,30 +1291,43 @@ function advanceCombat() {
     advanceTowerEncounter();
     return;
   }
+  game.waveMs += combatStepMs;
+  const group = [game.enemy, ...game.additionalEnemies];
+  advanceRangedWitch(group);
+  if (group.some(monster => monster.hp > 0n) && !group.some(isInMelee)) {
+    game.partyAdvance = Math.min(8, game.partyAdvance + .4);
+  }
   if (game.phase === 'approach') {
-    if (game.phaseMs >= 1000) {
+    if (game.phaseMs >= monsterRunMs) {
       game.phase = 'fight';
     }
     return;
   }
   game.combatMs += combatStepMs;
-  const {enemy} = game;
-  advancePartyAttacks(enemy, game.attackMs);
-  if (enemy.hp === 0n) {
-    game.chips++;
+  const target = group.find(isInMelee);
+  if (target) advancePartyAttacks(target, game.attackMs, false);
+  if (!group.some(monster => monster.hp > 0n)) {
     game.phase = 'victory';
     game.phaseMs = 0;
     return;
   }
-  if (game.combatMs % enemy.intervalMs === 0) {
-    const damage = enemy.damage < game.hp ? enemy.damage : game.hp;
-    strike('enemyActor', 'heroActor', damage);
+  for (const monster of group) {
+    if (!isInMelee(monster)) continue;
+    if (monster.boss) {
+      if (game.combatMs % monster.intervalMs !== 0) continue;
+    } else {
+      if (game.waveMs < (monster.nextAttackAt ?? (monster.entryAt ?? 0) + monsterRunMs)) continue;
+      monster.nextAttackAt = game.waveMs + monster.intervalMs;
+    }
+    const damage = monster.damage < game.hp ? monster.damage : game.hp;
+    strike(monster.slot ? 'enemyExtraActor' + monster.slot : 'enemyActor', 'heroActor', damage);
     game.hp -= damage;
     if (game.hp === 0n) {
-      if (enemy.boss) game.bossRetry = true;
+      if (monster.boss) game.bossRetry = true;
       game.phase = 'defeat';
       game.phaseMs = 0;
       game.blocked = true;
+      break;
     }
   }
 }
@@ -1140,7 +1382,7 @@ function resolveSpin(board) {
   game.pending.push(...prizes.map(({part, rarity}) => {
     const variant = Math.floor(Math.random() * parts[part].names.length);
     const statRoll = Math.floor(Math.random() * (maxStatRoll + 1));
-    return gear(part, game.rank, rarity, variant, statRoll);
+    return gear(part, game.rank, rarity, variant, statRoll, true);
   }));
   return rarityNames.map((name, rarity) => {
     const count = prizes.filter(prize => prize.rarity === rarity).length;
